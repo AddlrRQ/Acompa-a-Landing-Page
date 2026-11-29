@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acompaña · Portal institucional</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5 8 14v18c0 14 10 23 24 28 14-5 24-14 24-28V14L32 5z' fill='none' stroke='%23b79ee3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m21 31 8 8 15-17' fill='none' stroke='%23b79ee3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1b23;--p1:#222331;--p2:#2a2b3a;--ln:#34364a;--tx:#f3f3f8;--mu:#9b9db3;--ac:#b79ee3;--ac2:#7c5cd6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.screen{display:none;min-height:100%}
+.screen.on{display:flex}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* Carga */
+#load{min-height:100vh;min-height:100svh;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;text-align:center}
+#load .logo{width:108px;height:116px;overflow:visible;filter:drop-shadow(0 0 18px rgba(183,158,227,.15))}
+#load h1{font-size:32px;line-height:1.1;letter-spacing:-.04em;margin:-2px 0 0}
+#load .kicker{margin:-2px 0 14px;color:var(--mu);font-size:12px;letter-spacing:.19em}
+.spin{width:34px;height:34px;border:3px solid #343548;border-top-color:var(--ac);border-radius:50%;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#load small{color:var(--mu);font-size:12px;margin-top:-4px}
+#load .skip{margin-top:2px;padding:8px 14px;background:transparent;border:1px solid #3c3d52;border-radius:8px;color:var(--mu);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+#load .skip:hover{color:var(--tx);border-color:#6b648b;background:rgba(183,158,227,.06)}
+
+/* Barra lateral */
+.side{width:230px;flex:none;background:var(--p1);border-right:1px solid var(--ln);display:flex;flex-direction:column;padding:22px 14px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 24px}
+.brand .bi{width:34px;height:34px;border-radius:9px;background:#33305a;color:var(--ac);display:grid;place-items:center}
+.brand b{font-size:19px;display:block;line-height:1.1}
+.brand span{font-size:9px;letter-spacing:.06em;color:var(--mu)}
+.nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:var(--mu);margin-bottom:4px;cursor:default}
+.nav a.on{background:#2f2e48;color:var(--ac)}
+.sbox{margin-top:auto;border:1px solid var(--ln);border-radius:10px;padding:12px;font-size:11px;color:var(--mu)}
+.sbox b{display:block;color:var(--tx);font-size:12px;margin:8px 0 4px}
+.user{display:flex;align-items:center;gap:10px;margin-top:14px;padding:14px 4px 0;border-top:1px solid var(--ln);font-size:12px;font-weight:600}
+.user small{display:block;color:var(--mu);font-size:10px;font-weight:400}
+.user button{margin-left:auto;background:none;border:0;color:var(--mu);cursor:pointer;padding:6px;border-radius:8px}
+.user button:hover{color:var(--tx)}
+
+/* Acceso */
+#login .side{opacity:.55;pointer-events:none}
+.hero{width:340px;flex:none;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px;background:#10151f}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,21,31,.2) 20%,rgba(26,27,35,.96) 78%)}
+.hero .z{position:relative;z-index:1}
+.hero .brand{padding:0}
+.hero h2{font-size:30px;line-height:1.15;margin:14px 0 12px;letter-spacing:-.01em}
+.hero p{color:var(--mu);font-size:13px;margin:0 0 20px}
+.hero footer{border-top:1px solid var(--ln);padding-top:14px;font-size:11px;color:var(--mu)}
+.hero hr{width:28px;border:0;border-top:2px solid var(--ac);margin:0}
+.formw{flex:1;display:flex;align-items:center;justify-content:center;padding:32px;background:var(--bg)}
+.form{width:100%;max-width:400px}
+.form .brand{display:none}
+.tag{display:flex;gap:6px;align-items:center;color:var(--ac);font-size:11px;font-weight:600}
+.form h1{font-size:26px;margin:14px 0 6px}
+.form .sub{color:var(--mu);font-size:12px;margin:0 0 20px}
+.form label{display:block;font-size:12px;font-weight:600;margin:14px 0 8px}
+.inp{display:flex;align-items:center;gap:8px;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:0 14px;height:46px;color:var(--mu)}
+.inp:focus-within{border-color:var(--ac)}
+.inp input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit}
+.inp input::placeholder{color:#6d6f86}
+.inp button{background:none;border:0;color:var(--mu);cursor:pointer;padding:0;display:grid}
+.forgot{display:block;text-align:right;font-size:11px;color:var(--ac);margin:12px 0 18px;text-decoration:none}
+.chk{display:flex;gap:12px;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:14px;cursor:pointer;font-size:12px}
+.chk input{accent-color:var(--ac);width:18px;height:18px;margin:0;flex:none}
+.chk small{display:block;color:var(--mu);font-size:10px;margin-top:6px}
+.btn{width:100%;height:46px;margin:18px 0 16px;border:0;border-radius:10px;background:var(--ac);color:#241c3d;font-weight:600;font-size:14px;cursor:pointer;transition:background .15s}
+.inp.err{border-color:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.18)}
+.chk.err{border-color:#ff6b6b;background:rgba(255,107,107,.1);box-shadow:0 0 0 3px rgba(255,107,107,.18)}.chk.err input{accent-color:#ff6b6b;outline:2px solid #ff6b6b;outline-offset:1px}.chk.err small{color:#ff8a8a}
+.alert{display:none;margin-top:14px;padding:12px 14px;border:1px solid #ff6b6b;border-left-width:4px;border-radius:10px;background:rgba(255,107,107,.1);color:#ffb3b3;font-size:12px}.alert.on{display:flex;flex-direction:column;gap:4px}.alert b{color:#ff8a8a;font-size:13px}
+.btn:hover{background:#c6b2ee}
+.note{display:flex;gap:8px;font-size:10px;color:var(--mu)}
+.note svg{width:13px;height:13px;margin-top:1px}
+
+/* Resumen */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:28px 28px 20px;border-bottom:1px solid var(--ln)}
+.top h2{font-size:26px;margin:0 0 4px}
+.top p{margin:0;color:var(--mu);font-size:13px}
+.date{display:flex;gap:10px;align-items:center;background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;color:var(--tx);font-size:12px;white-space:nowrap}
+.body{padding:20px 28px 28px;display:flex;flex-direction:column;gap:18px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mu)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:20px}
+.stat .h{display:flex;justify-content:space-between;color:var(--mu);font-size:12px}
+.stat strong{display:block;font-size:34px;line-height:1.2;margin:10px 0 6px}
+.stat small{color:var(--mu);font-size:11px}
+.row2{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card .sub{color:var(--mu);font-size:12px;margin:0 0 18px}
+.chart{position:relative;height:200px;margin:34px 0 44px 34px;border-bottom:1px solid var(--ln);background:repeating-linear-gradient(to top,var(--ln) 0 1px,transparent 1px 50px)}
+.yl{position:absolute;left:-32px;top:-7px;bottom:-7px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:var(--mu)}
+.bars{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-end}
+.bar{width:48px;position:relative;border-radius:3px 3px 0 0;animation:g .9s ease-out}
+@keyframes g{from{height:0}}
+.bar em{position:absolute;top:-26px;left:-10px;right:-10px;text-align:center;font-style:normal;font-weight:600}
+.bar span{position:absolute;top:calc(100% + 12px);left:-20px;right:-20px;text-align:center;font-size:11px;color:var(--mu)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:320px}
+th{color:var(--mu);font-weight:500;text-align:left;padding:0 0 10px;font-size:11px}
+td{padding:14px 0;border-top:1px solid var(--ln)}
+.pl{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.ph{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+.ph span{color:var(--mu);font-size:12px}
+.pi{display:flex;gap:12px;align-items:center}
+.pi i{width:34px;height:34px;border-radius:9px;background:#2f2e48;color:var(--ac);display:grid;place-items:center}
+.pi b{display:block;font-size:13px}
+.pi small{color:var(--mu);font-size:11px}
+.foot{display:flex;gap:8px;align-items:center;color:var(--mu);font-size:11px}
+.foot svg{width:14px;height:14px}
+
+.main{position:relative}
+.nav a[data-go]{cursor:pointer}.nav a[data-go]:hover{color:var(--tx)}
+.mb{display:grid;grid-template-columns:minmax(0,1fr) 300px;flex:1}
+.mcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mh{display:flex;justify-content:space-between;gap:8px;font-size:13px}.mh span{color:var(--mu);font-size:11px}
+.map{position:relative;flex:1;min-height:460px;border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:#1d1e29}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.cl{cursor:pointer;outline:0}.cl:focus-visible .c{stroke:#fff}
+.chip{position:absolute;top:14px;left:14px;display:flex;gap:8px;align-items:center;background:#1b1c26;border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:600}
+.ctl{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;gap:8px}
+.ctl button{width:38px;height:38px;border-radius:10px;border:1px solid var(--ln);background:#242536;color:var(--tx);cursor:pointer;display:grid;place-items:center}
+.lg{position:absolute;left:14px;bottom:14px;display:flex;flex-direction:column;gap:6px;background:#1b1c26;border:1px solid var(--ln);border-radius:10px;padding:12px 14px;font-size:11px;color:var(--mu)}.lg b{color:var(--tx);font-size:12px}
+.d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ac);margin-right:8px;vertical-align:-1px}.d.f{background:var(--ac)}
+.flt{display:flex;flex-direction:column;padding:22px}.flt .btn{margin:0 0 10px}.flt hr{width:100%;border:0;border-top:1px solid var(--ln);margin:18px 0}
+.fl{display:block;font-size:13px;margin-bottom:6px}
+.ft{display:flex;align-items:center;gap:12px;padding:8px 0;cursor:pointer}.ft input{accent-color:var(--ac);width:18px;height:18px;margin:0}.ft em{margin-left:auto;font-style:normal;color:var(--mu);font-size:12px}
+.hl{display:flex;justify-content:space-between;color:var(--ac);font-size:13px}
+.rng{position:relative;height:26px;margin:8px 0 2px;--a:0;--b:1}
+.rng::before{content:'';position:absolute;left:9px;right:9px;top:11px;height:4px;border-radius:2px;background:#3a3b50}
+.rng i{position:absolute;top:11px;height:4px;background:var(--ac);left:calc(9px + (100% - 18px)*var(--a));width:calc((100% - 18px)*(var(--b) - var(--a)))}
+.rng input{position:absolute;inset:0;width:100%;height:26px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:12px;height:12px;border-radius:50%;background:#1f2030;border:3px solid var(--ac);cursor:grab}
+.rng input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:#1f2030;border:3px solid var(--ac);cursor:grab}
+.tk{display:flex;justify-content:space-between;font-size:10px;color:var(--mu);margin-bottom:20px}
+.btn.ghost{background:none;border:1px solid var(--ln);color:var(--tx);display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:24px}.btn.ghost:hover{background:var(--p2)}
+.sum{margin-top:auto;background:#1b1c26;border-radius:10px;padding:12px;font-size:11px;color:var(--mu)}.sum b{display:block;color:var(--tx);font-size:12px;margin-bottom:4px}
+.dr{display:none;position:absolute;top:0;right:0;bottom:0;width:min(100%,360px);flex-direction:column;background:var(--p1);border-left:1px solid var(--ln);padding:22px 24px;overflow-y:auto;z-index:5;box-shadow:-12px 0 32px rgba(0,0,0,.35)}
+.dr.on{display:flex;animation:sl .25s ease-out}@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.dh{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--mu);letter-spacing:.04em}.dh button{background:none;border:0;color:var(--tx);cursor:pointer;padding:4px}
+.dr h2{font-size:21px;line-height:1.25;margin:18px 0}
+.zc{display:flex;gap:10px;align-items:center;background:#1b1c26;border-radius:10px;padding:12px 14px;color:var(--ac)}.zc b{display:block;color:var(--tx);font-size:12px}.zc small{color:var(--mu);font-size:10px}
+.dr label{font-size:13px;font-weight:600;margin:20px 0 8px}
+.dr textarea{min-height:130px;resize:vertical;background:var(--p2);border:1px solid var(--ln);border-radius:10px;color:var(--tx);font:inherit;padding:14px}.dr textarea:focus{outline:0;border-color:var(--ac)}
+.cc{text-align:right;font-size:10px;color:var(--mu);margin-top:6px}.hp{font-size:10px;color:var(--mu);margin:8px 0 24px}
+.inp select{flex:1;appearance:none;background:none;border:0;outline:0;color:var(--tx);font:inherit;height:100%}.inp select option{background:var(--p2)}
+.dr .btn{margin-top:auto}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2f2e48;border:1px solid var(--ac);color:var(--tx);padding:10px 16px;border-radius:10px;font-size:12px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
+.nav a.sub{position:relative;padding:6px 12px 6px 34px;margin:-2px 0 6px;font-size:12px}
+.nav a.sub.on{background:none;color:var(--tx)}
+.nav a.sub.on::before{content:'';position:absolute;left:14px;top:5px;bottom:5px;width:2px;border-radius:1px;background:var(--ac)}
+.nav a.par{background:#2f2e48;color:var(--ac)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pc h3{font-size:14px;margin:0 0 10px}
+.reportActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.reportActions .btn{width:auto;height:38px;margin:0;padding:0 14px}
+.summaryHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.summaryHead h3{margin:0}
+.summaryHead label{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:11px}
+.summaryHead select,.regFilters select,.regFilters input[type=date]{height:36px;background:#1b1c26;border:1px solid var(--ln);border-radius:8px;color:var(--tx);font:inherit;padding:0 10px}
+.regFilters{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:0 0 8px}
+.filterLine{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;min-height:40px}
+.filterLine>b{flex:0 0 150px;font-size:13px;font-weight:600;color:var(--tx)}
+.filterChoices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.originChoices{flex:1 1 auto}
+.filterActions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-left:auto}
+.filterChoices{display:flex;gap:8px;flex-wrap:wrap}
+.regFilters .datePick input{width:155px;height:40px}
+.regFilters .dateTrigger{height:40px}
+.regFilters .btn.clearFilters{width:auto;height:40px;margin:2px 0 0 150px;padding:0 16px;background:#2f2e48;border:1px solid var(--ac);color:var(--ac);font-weight:700;display:flex;align-items:center;gap:8px}
+.regFilters .btn.clearFilters:hover{background:var(--ac);border-color:var(--ac);color:#241c3d}
+.wb{font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.wb.on{background:#453a20;border-color:#d5a432;color:#ffd978;box-shadow:0 0 0 2px rgba(224,164,58,.18)}
+.datePick{display:flex;gap:8px;align-items:center}
+.datePick input{width:calc(100% - 48px);min-width:0;height:38px;background:#1b1c26;border:1px solid var(--ln);border-radius:10px;padding:0 10px;color:var(--tx);font:inherit;font-size:12px;color-scheme:dark}
+.datePick input::-webkit-calendar-picker-indicator{display:none}
+.dateTrigger{width:38px;height:38px;flex:none;display:grid;place-items:center;background:#1b1c26;border:1px solid var(--ln);border-radius:10px;color:var(--ac);cursor:pointer}
+.dateTrigger:hover{border-color:var(--ac);background:#2f2e48}
+.chart .bars{inset:0}
+#typeChart,#hourChart{margin:34px 0 44px 34px}
+#latestRows tr{cursor:pointer}
+#latestRows tr:hover{background:#2f3042}
+.psel{display:flex;align-items:center;gap:10px;background:#1b1c26;border:1px solid var(--ln);border-radius:10px;height:44px;padding:0 14px;font-size:13px}.psel svg:last-child{margin-left:auto;width:14px;height:14px}
+.pc small{display:block;margin-top:8px;font-size:10px;color:var(--mu)}.pc small.w{color:#e0a43a}
+.ch .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ch h3{font-size:16px}.ch .sub{margin:0}
+.big{text-align:right}.big strong{font-size:30px;line-height:1}.big small{display:block;color:var(--mu);font-size:10px}
+.ch svg{display:block;width:100%;height:auto;margin-top:18px}
+.lgd{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--mu);margin-top:6px}.lgd i{width:16px;height:2px;border-radius:1px}
+.warn{display:flex;gap:14px;align-items:center;background:#2a2420;border:1px solid #4a3d22;border-left:3px solid #e0a43a;border-radius:10px;padding:18px 20px;font-size:16px;font-weight:600}.warn svg{color:#e0a43a;width:24px;height:24px}
+.inf{display:flex;gap:14px;border:1px solid var(--ln);border-radius:10px;padding:14px 18px;font-size:12px;color:var(--mu)}.inf b{display:block;color:var(--tx);margin-bottom:4px}
+.gc{display:flex;flex-direction:column;gap:16px}
+.gl{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.gf{padding:24px}.gf h3{font-size:21px;line-height:1.25;margin:0 0 6px}.gf label{display:block;font-size:12px;font-weight:600;margin:18px 0 8px}
+.btn.lt{background:#d9d9e0;color:#1a1b23;margin:24px 0 0}.btn.lt:hover{background:#e8e8ee}
+.gi{display:flex;gap:10px;font-size:11px;color:var(--mu);padding:16px}.gi b{display:block;color:var(--tx);font-size:12px;margin-bottom:6px}.gi p{margin:0 0 8px}
+.pvh{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.pvh span{font-weight:400;color:var(--mu);font-size:11px}
+.cap{text-align:center;font-size:11px;color:var(--mu)}
+.paper{width:300px;max-width:100%;aspect-ratio:210/297;margin:16px auto 12px;background:#f2f2ef;color:#2b2b33;padding:22px 18px 14px;display:flex;flex-direction:column;text-align:center;font-size:9px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.paper .pk{color:#6b6b75;font-size:7px;letter-spacing:.03em}
+.paper h4{font-size:15px;margin:10px 0 4px}.paper p{margin:0 0 4px;font-size:10px}
+.pt{display:flex;justify-content:space-between;align-items:center;border:1px solid #c9c9d0;padding:10px;margin:12px 0;text-align:left}.pt strong{font-size:20px}
+.paper table{min-width:0;width:100%;font-size:9px;text-align:left}.paper th{background:#d5d5db;color:#2b2b33;padding:5px 8px;font-weight:600;font-size:9px}
+.paper td{padding:6px 8px;border-top:1px solid #d5d5db}.paper th:last-child,.paper td:last-child{text-align:right}
+.paper h5{text-align:left;font-size:9px;margin:14px 0 8px}
+.br{display:grid;grid-template-columns:50px 1fr 20px;align-items:center;gap:8px;text-align:left;margin-bottom:8px;font-size:8px}.br i{height:10px;background:#76767f}.br b{font-size:8px}
+.paper footer{margin-top:auto;border-top:1px solid #c9c9d0;padding-top:6px;font-size:8px;text-align:left}.paper footer span{display:block;text-align:right;color:#6b6b75;margin-top:6px}
+.pill{background:#34354a;border-radius:6px;padding:5px 10px;font-size:10px;font-weight:600;color:var(--tx)}
+.at{display:flex;gap:10px;align-items:center;background:#33344a;padding:14px 18px;font-size:12px}
+.ab{padding:18px;display:flex;flex-direction:column;gap:14px}
+.bx{background:#1b1c26;border-radius:10px;padding:16px 18px}.bx small{display:block;font-size:11px;color:var(--mu);margin-bottom:8px}.bx b{font-size:15px;font-weight:500}
+.ds{background:#1b1c26;border:1px solid var(--ln);border-radius:10px;padding:18px;min-height:100px;font-size:12px}.ds small{display:block;color:var(--mu);margin-top:10px;font-size:10px}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mu)}.fr .btn{width:auto;padding:0 18px;margin:0}
+.bk{display:flex;gap:8px;align-items:center;background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;color:var(--tx);font-size:12px;cursor:pointer}.bk:hover{background:var(--p2)}
+.fb{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.chs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cp{display:inline-flex;gap:8px;align-items:center;background:#242536;border:1px solid var(--ln);border-radius:10px;padding:10px 18px;color:var(--mu);cursor:pointer;font-size:13px}
+.cp svg{display:none;width:14px;height:14px}.cp.on{border-color:var(--ac);color:var(--tx);background:#2f2e48}.cp.on svg{display:block}
+.wb{display:flex;gap:8px;align-items:center;background:#2a2420;border:1px solid #4a3d22;color:#e0a43a;border-radius:10px;padding:9px 14px;font-size:12px}.wb svg{width:15px;height:15px}
+.bn{display:flex;gap:8px;align-items:center;background:var(--ac);color:#241c3d;border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer}.bn:hover{background:#c6b2ee}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 20px;font-size:12px;color:var(--mu)}.rh b{color:var(--tx);font-size:16px}
+.rt table{min-width:640px}.rt th{background:#1b1c26;padding:12px 16px;font-size:11px}.rt td{padding:12px 16px;font-size:12px}.rt tbody tr:nth-child(even){background:#272837}
+.idb{background:none;border:0;color:var(--tx);font:inherit;font-weight:700;padding:0;cursor:pointer}.idb:hover{text-decoration:underline}
+.si{display:inline-flex;background:#2f2820;border:1px solid #4a3d22;color:#e0a43a;border-radius:6px;padding:2px 8px;font-size:10px}
+.pe{background:none;border:0;color:#e0a43a;cursor:pointer;padding:2px 4px;vertical-align:middle}
+.rf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid var(--ln);font-size:11px;color:var(--mu)}.rf span:first-child{display:flex;gap:8px;align-items:center}.rf svg{color:#e0a43a;width:13px;height:13px}
+.nt{display:flex;gap:10px;font-size:12px;color:var(--mu)}.nt svg{color:#e0a43a;width:16px;height:16px;margin-top:1px}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,16,.7);z-index:30}.ov.on{display:flex}
+.md{width:min(100%,550px);max-height:100%;overflow:auto;background:var(--p2);border:1px solid var(--ln);border-radius:14px}#ov .md{width:min(100%,760px)}
+.mhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 16px;border-bottom:1px solid var(--ln)}.mhd h3{margin:0 0 6px;font-size:19px}.mhd small{color:var(--mu);font-size:11px}.mhd button{background:none;border:0;color:var(--tx);cursor:pointer;padding:4px}
+.mbd{padding:20px 24px;display:flex;flex-direction:column;gap:18px}.mbd label{display:block;font-size:12px;font-weight:600;margin:0 0 8px}.md .inp{background:#1f2030}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.uk{display:flex;gap:10px;align-items:center}.uk .inp{flex:1;min-width:0;height:40px}.mbd label.ck2{display:flex;gap:6px;align-items:center;font-size:10px;font-weight:400;margin:0;cursor:pointer}.ck2 input{accent-color:var(--ac)}
+.mn{margin:0;font-size:10px;color:var(--mu)}
+.mf{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid var(--ln)}.mf .btn{width:auto;margin:0;padding:0 28px}
+.pg2{display:flex;gap:8px;align-items:center}.pg2 button{background:var(--p1);border:1px solid var(--ln);border-radius:6px;color:var(--tx);width:26px;height:24px;cursor:pointer}
+.rt tbody tr{cursor:pointer}.rt tbody tr:hover{background:#2f3042}
+.ds span{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.inc{display:flex;flex-direction:column;gap:18px}.inc.hl .card{border-color:var(--ac);box-shadow:0 0 0 3px rgba(183,158,227,.25)}
+.dr2{display:flex;align-items:center;gap:8px}.dr2>span{color:var(--mu)}.dr2 .psel{flex:1;min-width:0;padding:0 10px;cursor:pointer}.psel:focus-within{border-color:var(--ac)}
+.psel input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:12px}
+.dc{display:flex;flex-direction:column;gap:18px;padding:24px;min-height:215px}
+.dc h3{display:flex;gap:14px;align-items:center;font-size:17px;font-weight:500;margin:0}.dc h3 svg{width:24px;height:24px;color:var(--mu)}
+.dc p{margin:0;font-size:13px;color:var(--mu);line-height:1.6}
+.dc .btn{margin:auto 0 0}
+.dc .tl{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600}.dc .tl svg{width:16px;height:16px;color:var(--ac)}
+.dc .acts{display:flex;gap:10px;margin-top:auto}.dc .acts .btn{margin:0}.dc .acts .ghost{flex:1;width:auto}
+.call{display:flex;gap:8px;align-items:center;justify-content:center;width:auto;padding:0 22px;text-decoration:none;white-space:nowrap}.call[hidden]{display:none}.call svg{width:16px;height:16px}
+@media(max-width:600px){.mg{grid-template-columns:1fr}.uk{flex-wrap:wrap}}
+@media(max-width:860px){.g2,.gl{grid-template-columns:1fr}}
+@media(max-width:1000px){.mb{grid-template-columns:minmax(0,1fr)}.hero{display:none}.form .brand{display:flex;padding:0 0 28px}}
+@media(max-width:860px){
+ #login .side{display:none}
+ .app{flex-direction:column}
+ .app .side{width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 14px;border-right:0;border-bottom:1px solid var(--ln)}
+ .app .sbox{display:none}
+ .app .brand{padding:0}
+ .app .nav{order:3;width:100%;display:flex;gap:4px;overflow-x:auto;margin-top:10px}
+ .app .nav a{white-space:nowrap;margin:0}
+ .app .user{margin:0 0 0 auto;padding:0;border:0}
+ .app .user div{display:none}
+ .top{padding:20px 16px 16px;flex-wrap:wrap}.top h2{font-size:22px}
+ .body{padding:16px}
+ .cards,.row2{grid-template-columns:1fr}
+ .meta{flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.bar,.spin{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="grid" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6z"/><path d="M9 4v14M15 6v14.5"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+ <symbol id="bld" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="m3 3 18 18"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></symbol>
+ <symbol id='plus' viewBox='0 0 24 24'><path d='M12 5v14M5 12h14'/></symbol>
+ <symbol id='minus' viewBox='0 0 24 24'><path d='M5 12h14'/></symbol>
+ <symbol id='tgt' viewBox='0 0 24 24'><circle cx='12' cy='12' r='3'/><circle cx='12' cy='12' r='7'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3'/></symbol>
+ <symbol id='x' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6 6 18'/></symbol>
+ <symbol id='dl' viewBox='0 0 24 24'><path d='M12 4v11m-4-4 4 4 4-4M5 20h14'/></symbol>
+ <symbol id='warn' viewBox='0 0 24 24'><path d='m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3'/><path d='M12 9v4M12 17h.01'/></symbol>
+ <symbol id='info' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 11v5M12 8h.01'/></symbol>
+ <symbol id='prn' viewBox='0 0 24 24'><path d='M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2'/><rect x='7' y='14' width='10' height='7' rx='1'/></symbol>
+ <symbol id='srch' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-4-4'/></symbol>
+ <symbol id='back' viewBox='0 0 24 24'><path d='M19 12H5M11 6l-6 6 6 6'/></symbol>
+ <symbol id='pen' viewBox='0 0 24 24'><path d='M4 20h4L19 9l-4-4L4 16z'/><path d='m13.5 6.5 4 4'/></symbol>
+ <symbol id='chk' viewBox='0 0 24 24'><path d='m5 12 5 5 9-10'/></symbol>
+ <symbol id='chat' viewBox='0 0 24 24'><path d='M4 5h16v11H9l-5 4z'/><path d='M8 9h8M8 12h5'/></symbol>
+ <symbol id='doc' viewBox='0 0 24 24'><rect x='4' y='3' width='16' height='18' rx='1'/><path d='M8 8h8M8 12h8M8 16h8'/></symbol>
+ <symbol id='inst' viewBox='0 0 24 24'><path d='M3 9 12 4l9 5H3z'/><path d='M5 9v8M9 9v8M15 9v8M19 9v8M3 20h18'/></symbol>
+ <symbol id='phone' viewBox='0 0 24 24'><path d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/></symbol>
+</svg>
+
+<!-- 1. Carga institucional -->
+<section class="screen on" id="load" aria-live="polite">
+ <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="url(#loadGradient)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Escudo de Acompaña">
+  <defs><linearGradient id="loadGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c7adff"/><stop offset="100%" stop-color="#8b68eb"/></linearGradient></defs>
+  <use href="#shield"/>
+ </svg>
+ <h1>Acompaña</h1>
+ <div class="kicker">PORTAL INSTITUCIONAL</div>
+ <div class="spin" aria-hidden="true"></div>
+ <small>Estableciendo conexión segura…</small>
+ <button class="skip" id="skipLoad" type="button">Saltar</button>
+</section>
+
+<!-- 2. Acceso -->
+<section class="screen" id="login">
+ <aside class="side">
+  <div class="brand"></div>
+  <nav class='nav' inert></nav>
+  <div class="sbox"><svg class="i"><use href="#shield"/></svg><b>Acceso restringido</b>Ingresa para acceder a las secciones institucionales.</div>
+ </aside>
+ <div class="hero">
+  <svg class="sky" id="sky" viewBox="0 0 340 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="z brand"></div>
+  <div class="z">
+   <hr>
+   <h2>Información para actuar. Reserva para proteger.</h2>
+   <p>Análisis territorial para prevenir el acoso sexual callejero, con resguardo de la identidad de las víctimas.</p>
+   <footer>Municipios · Policía · Personal autorizado</footer>
+  </div>
+ </div>
+ <div class="formw">
+  <form class="form" id="f" novalidate>
+   <div class="brand"></div>
+   <div class="tag"><svg class="i" style="width:14px;height:14px"><use href="#shield"/></svg>ACCESO RESTRINGIDO</div>
+   <h1>Ingreso Profesional</h1>
+   <p class="sub">Utiliza las credenciales asignadas por institución.</p>
+   <label for="em">Correo</label>
+   <div class="inp"><input id="em" type="email" placeholder="nombre@institucion.gob" autocomplete="off"><svg class="i"><use href="#mail"/></svg></div>
+   <label for="pw">Contraseña</label>
+   <div class="inp"><input id="pw" type="password" placeholder="Ingresa tu contraseña" autocomplete="off"><button type="button" id="eye" aria-label="Mostrar u ocultar contraseña"><svg class="i"><use href="#eye"/></svg></button></div>
+   <a class="forgot" href="#" onclick="return false">¿Olvidaste tu contraseña?</a>
+   <label class="chk" style="margin:0"><input type="checkbox" id="ck"><span>Acepto los términos de confidencialidad y reserva legal de las víctimas.<small id="hint">Obligatorio para ingresar · Casilla sin marcar</small></span></label>
+   <div class='alert' id='al' role='alert'></div>
+   <button class='btn' type='submit'>Ingresar</button>
+   <div class="note"><svg class="i"><use href="#lock"/></svg><span>Las consultas quedan registradas. No se muestran nombres ni datos personales de las víctimas.</span></div>
+  </form>
+ </div>
+</section>
+
+<!-- 3. Resumen de jurisdicción -->
+<section class='screen app' id='dash'>
+ <aside class="side">
+  <div class="brand"></div>
+  <nav class="nav" data-on="0"></nav>
+  <div class="sbox"><svg class="i"><use href="#shield"/></svg><b>Sesión institucional</b>Acceso autorizado · Datos sin identificación personal</div>
+  <div class="user"><svg class="i"><use href="#bld"/></svg><div>Distrito Central<small>Unidad de análisis</small></div><button class='out' aria-label="Cerrar sesión"><svg class="i"><use href="#out"/></svg></button></div>
+ </aside>
+ <div class="main">
+  <header class="top">
+   <div><h2>Resumen de Jurisdicción</h2><p>Distrito Central · Visión agregada de incidencias</p></div>
+   <div class="date"><svg class="i" style="width:16px;height:16px"><use href="#cal"/></svg>01 – 30 sep 2026<svg class="i" style="width:14px;height:14px"><use href="#down"/></svg></div>
+  </header>
+  <div class="body">
+   <div class="meta"><span>● Datos de demostración · Septiembre 2026</span><span>Corte: 30 sep · 23:59</span></div>
+   <div class="cards">
+    <div class="card stat"><div class="h">Total Reportes<svg class="i" style="width:16px;height:16px"><use href="#file"/></svg></div><strong id="totalCount">128</strong><small>Reportes anónimos en el periodo</small></div>
+    <div class="card stat"><div class="h">Hora de mayor riesgo<svg class="i" style="width:16px;height:16px"><use href="#clock"/></svg></div><strong id="peakRange">18:00 - 24:00</strong><small id="peakSub">Distribución calculada desde los registros</small></div>
+    <div class="card stat"><div class="h">Zonas críticas<svg class="i" style="width:16px;height:16px"><use href="#pin"/></svg></div><strong>3</strong><small>Áreas con 21 reportes o más</small></div>
+   </div>
+   <div class="row2">
+    <div class="card">
+     <div class="summaryHead"><h3 id="typeTitle">Tipos de incidente</h3><label>Ver<select class="chartMode" data-chart="typeChart" data-title="typeTitle" data-sub="typeSub"><option value="types">Tipos de incidente</option><option value="hours">Franja horaria</option><option value="zones">Zonas</option></select></label></div><p class="sub" id="typeSub">Casos registrados · Clasificación principal</p>
+     <div class="chart" id="typeChart"></div>
+    </div>
+    <div class="card">
+     <div class="summaryHead"><h3 id="hourTitle">Distribución por franja horaria</h3><label>Ver<select class="chartMode" data-chart="hourChart" data-title="hourTitle" data-sub="hourSub"><option value="hours">Franja horaria</option><option value="types">Tipos de incidente</option><option value="zones">Zonas</option></select></label></div><p class="sub" id="hourSub">Casos con hora registrada · intervalos de 6 horas</p>
+     <div class="chart" id="hourChart"></div>
+    </div>
+   </div>
+   <div class="card">
+    <h3>Últimos reportes anónimos</h3><p class="sub">Los 5 más recientes · Selecciona un reporte para ver sus datos</p>
+    <div class="tw"><table>
+     <thead><tr><th>Fecha</th><th>Hora</th><th>Zona</th><th>Tipo</th></tr></thead>
+     <tbody id="latestRows"></tbody>
+    </table></div>
+   </div>
+   <div class="card">
+    <div class="ph"><h3>Prioridad territorial</h3><span>3 zonas · 85 reportes · 66% del total</span></div>
+    <div class="pl">
+     <div class="pi"><i><svg class="i"><use href="#pin"/></svg></i><div><b>Estación Norte</b><small>36 reportes en el periodo</small></div></div>
+     <div class="pi"><i><svg class="i"><use href="#pin"/></svg></i><div><b>Mercado</b><small>28 reportes en el periodo</small></div></div>
+     <div class="pi"><i><svg class="i"><use href="#pin"/></svg></i><div><b>Av. Central</b><small>21 reportes en el periodo</small></div></div>
+    </div>
+   </div>
+   <div class="foot"><svg class="i"><use href="#lock"/></svg>Información agregada para prevención. Las ubicaciones se presentan por zona, no por domicilio.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 4. Mapa de incidencias -->
+<section class='screen app' id='map'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Mapa de Incidencias</h2><p>Distrito Central · Análisis espacial por zona</p></div>
+   <div class='date'><svg class='i' style='width:16px;height:16px'><use href='#cal'/></svg>01 – 30 sep 2026<svg class='i' style='width:14px;height:14px'><use href='#down'/></svg></div>
+  </header>
+  <div class='body mb'>
+   <div class='mcol'>
+    <div class='mh'><b id='cnt'>128 reportes · 6 agrupaciones</b><span>● Datos de demostración</span></div>
+    <div class='map'>
+     <svg viewBox='0 0 580 525' preserveAspectRatio='xMidYMid meet' role='img' aria-label='Mapa ilustrativo del Distrito Central con agrupaciones de reportes'>
+      <defs><radialGradient id='hg'><stop offset='0' stop-color='#b79ee3' stop-opacity='.4'/><stop offset='1' stop-color='#b79ee3' stop-opacity='0'/></radialGradient></defs>
+      <g id='mv'><g id='bg'></g><g id='dy'></g><g id='tip' visibility='hidden' pointer-events='none'><rect rx='6' fill='#1b1c26' stroke='#e9e4f7'/><text font-size='11' fill='#fff' text-anchor='middle'></text></g></g>
+     </svg>
+     <div class='chip'><svg class='i' style='width:15px;height:15px'><use href='#pin'/></svg>Distrito Central</div>
+     <div class='ctl'><button id='zi' aria-label='Acercar'><svg class='i'><use href='#plus'/></svg></button><button id='zo' aria-label='Alejar'><svg class='i'><use href='#minus'/></svg></button><button id='zr' aria-label='Centrar mapa'><svg class='i'><use href='#tgt'/></svg></button></div>
+     <div class='lg'><b>Reportes por agrupación</b><span><i class='d f'></i>Zona crítica · 21 o más</span><span><i class='d'></i>Menos de 21 reportes</span></div>
+    </div>
+    <div class='foot'><svg class='i'><use href='#lock'/></svg>Ubicaciones aproximadas por zona · Cartografía ilustrativa · Sin datos personales</div>
+   </div>
+   <aside class='card flt'>
+    <h3>Filtros de Análisis</h3><p class='sub'>Selecciona criterios para la vista territorial.</p>
+    <b class='fl'>Tipo de Acoso</b>
+    <label class='ft'><input type='checkbox' checked><span>Verbal</span><em>76</em></label>
+    <label class='ft'><input type='checkbox' checked><span>Seguimiento</span><em>34</em></label>
+    <label class='ft'><input type='checkbox' checked><span>Físico</span><em>18</em></label>
+    <hr>
+    <b class='fl'>Franja Horaria</b>
+    <div class='hl'><span id='h0'>00:00</span><span id='h1'>24:00</span></div>
+    <div class='rng'><i></i><input type='range' id='r0' min='0' max='24' value='0' aria-label='Hora inicial'><input type='range' id='r1' min='0' max='24' value='24' aria-label='Hora final'></div>
+    <div class='tk'><span>00 h</span><span>06 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+    <button class='btn' id='ap'>Aplicar filtros</button>
+    <button class='btn ghost' id='pdf'><svg class='i'><use href='#dl'/></svg>Exportar a PDF</button>
+    <div class='sum'><b id='sn'>128 reportes en la vista</b><span id='ss'>Todos los tipos · Todo el día · Septiembre 2026</span></div>
+   </aside>
+  </div>
+  <aside class='dr' id='dr' aria-label='Bitácora de zona'>
+   <div class='dh'><span>BITÁCORA DE ZONA</span><button id='dx' aria-label='Cerrar'><svg class='i'><use href='#x'/></svg></button></div>
+   <h2>Añadir Información Complementaria - Zona <span id='dz'></span></h2>
+   <div class='zc'><svg class='i'><use href='#pin'/></svg><div><b id='zt'></b><small id='zs'></small></div></div>
+   <small class='hp' id='st' style='margin:10px 0 0'></small>
+   <label for='tx'>Resumen de hallazgos de patrullaje o comentarios vecinales</label>
+   <textarea id='tx' maxlength='1000' placeholder='Escribe información respaldada por una fuente. No incluyas nombres, domicilios ni datos que identifiquen a personas.'></textarea>
+   <small class='cc' id='cc'>0 / 1.000 caracteres</small>
+   <label for='mapType'>Tipo de incidente</label>
+   <div class='inp'><select id='mapType'><option value=''>Seleccionar tipo</option><option>Verbal</option><option>Seguimiento</option><option>Físico</option></select><svg class='i'><use href='#down'/></svg></div>
+   <label for='or'>Origen de la información</label>
+   <div class='inp'><select id='or'><option value=''>Seleccionar origen</option><option>Patrullaje</option><option>Comentarios vecinales</option><option>Otra fuente</option></select><svg class='i'><use href='#down'/></svg></div>
+   <small class='hp'>Patrullaje · Comentarios vecinales · Otra fuente</small>
+   <button class='btn' id='sv'>Guardar en bitácora de la zona</button>
+   <div class='note'><svg class='i'><use href='#lock'/></svg><span>Uso institucional. Añadir contexto no modifica los reportes ni confirma hechos.</span></div>
+  </aside>
+ </div>
+</section>
+
+<!-- 5. Comparativa de intervenciones -->
+<section class='screen app' id='cmp'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Comparativa de Intervenciones</h2><p>Distrito Central · Lectura descriptiva, sin inferencia causal</p></div>
+   <div class='date'><svg class='i' style='width:16px;height:16px'><use href='#cal'/></svg>Escenario de demostración<svg class='i' style='width:14px;height:14px'><use href='#down'/></svg></div>
+  </header>
+  <div class='body'>
+   <div class='meta'><span>● Datos demostrativos · A y B no representan una evaluación real</span><span id='sc'>Misma escala · 30 días por periodo</span></div>
+   <div class='g2'>
+    <div class='card pc'><h3>Período A (Antes)</h3><div class='datePick'><input type='date' id='a0' aria-label='Fecha de inicio del período A'><button type='button' class='dateTrigger' data-picker='a0' aria-label='Abrir calendario para el período A'><svg class='i'><use href='#cal'/></svg></button></div><small id='sa'>Base de demostración · Septiembre 2026</small></div>
+    <div class='card pc'><h3>Período B (Después)</h3><div class='datePick'><input type='date' id='b0' aria-label='Fecha de inicio del período B'><button type='button' class='dateTrigger' data-picker='b0' aria-label='Abrir calendario para el período B'><svg class='i'><use href='#cal'/></svg></button></div><small class='w' id='sb'>Muestra simulada · No es evidencia real</small></div>
+   </div>
+   <div class='g2'>
+    <div class='card ch'><div class='hd'><div><h3>Período A (Antes)</h3><p class='sub'>Reportes por intervalo de 3 días</p></div><div class='big'><strong id='ta'>128</strong><small>reportes</small></div></div><svg id='ca' viewBox='0 0 340 185' role='img' aria-label='Línea de reportes del período A, total 128'></svg><div class='lgd'><i style='background:#b79ee3'></i><span id='la'>A · Distribución ilustrativa, total base 128</span></div></div>
+    <div class='card ch'><div class='hd'><div><h3>Período B (Después)</h3><p class='sub'>Reportes por intervalo de 3 días</p></div><div class='big'><strong id='tb'>100</strong><small>reportes</small></div></div><svg id='cb' viewBox='0 0 340 185' role='img' aria-label='Línea de reportes del período B, total 100'></svg><div class='lgd'><i style='background:#d6d6e2'></i><span id='lb'>B · Simulación ilustrativa, 30 días</span></div></div>
+   </div>
+   <div class='warn'><svg class='i'><use href='#warn'/></svg><span>Nota: Una disminución de reportes no demuestra por sí sola una reducción del acoso. Contraste con informes de patrullaje.</span></div>
+   <div class='inf'><svg class='i'><use href='#info'/></svg><div><b>Antes y después: etiquetas temporales del escenario</b>La frecuencia de reporte también depende del canal y de la disposición a reportar. No se han incorporado informes de patrullaje ni evidencias de una intervención.</div></div>
+   <div class='foot'><svg class='i'><use href='#lock'/></svg>Información agregada y anónima para prevención · Sin identificación personal</div>
+  </div>
+ </div>
+</section>
+
+<!-- 6. Generador de reportes PDF -->
+<section class='screen app' id='rep'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'><div><h2>Generador de Reportes PDF</h2><p>Reportes / Resumen agregado para uso público</p></div><button class='bk' data-go='aut'><svg class='i' style='width:16px;height:16px'><use href='#back'/></svg>Volver al incidente</button></header>
+  <div class='body'>
+   <div class='gl'>
+    <div class='gc'>
+     <div class='card gf'>
+      <h3>Generar Resumen Estadístico</h3><p class='sub' style='margin:0'>Selecciona el ámbito y el periodo de análisis.</p>
+      <label for='gj'>Seleccionar Jurisdicción/Zona</label>
+      <div class='inp'><select id='gj'><option>Distrito Central</option><option>Estación Norte</option><option>Mercado</option><option>Av. Central</option></select><svg class='i'><use href='#down'/></svg></div>
+      <label for='gm'>Mes de análisis</label>
+      <div class='inp'><select id='gm'></select><svg class='i'><use href='#down'/></svg></div>
+      <label for='gy'>Año</label>
+      <div class='inp'><select id='gy'><option>2026</option><option>2025</option></select><svg class='i'><use href='#down'/></svg></div>
+      <button class='btn lt' id='gg'>Generar PDF</button>
+      <button class='btn ghost' id='printSummary' type='button'><svg class='i'><use href='#prn'/></svg>Imprimir resumen de reportes</button>
+     </div>
+     <div class='card gi'><svg class='i'><use href='#info'/></svg><div><b>Vista previa de demostración</b><p>Datos agregados: 128 reportes. Sin testimonios ni identificadores personales.</p><p style='margin:0'>El resumen imprimible reúne únicamente los reportes asociados en esta sección, sin incorporar registros de Gestión.</p></div></div>
+    </div>
+    <div>
+     <div class='pvh'>Vista previa del documento<span>A4 · Vertical</span></div>
+     <div class='paper'>
+      <small class='pk'>ACOMPAÑA · PORTAL INSTITUCIONAL</small>
+      <h4>Resumen Estadístico de Incidentes</h4>
+      <p id='dj'>Distrito Central · Septiembre 2026</p>
+      <small class='pk'>DATOS DE DEMOSTRACIÓN · NO SON CASOS REALES</small>
+      <div class='pt'>Total de reportes agregados<strong>128</strong></div>
+      <table><thead><tr><th>Tipo de Incidente</th><th>Reportes</th></tr></thead><tbody><tr><td>Verbal</td><td>76</td></tr><tr><td>Seguimiento</td><td>34</td></tr><tr><td>Físico</td><td>18</td></tr></tbody></table>
+      <h5>Distribución de reportes por tipo</h5>
+      <div class='br'><span>Verbal</span><i style='width:100%'></i><b>76</b></div>
+      <div class='br'><span>Seguimiento</span><i style='width:44.7%'></i><b>34</b></div>
+      <div class='br'><span>Físico</span><i style='width:23.7%'></i><b>18</b></div>
+      <footer>Nota: Documento anonimizado para uso público<span>Página 1 de 1</span></footer>
+     </div>
+     <div class='cap'>Representación de documento · Datos de demostración</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7. Vista de incidente autorizado -->
+<section class='screen app' id='aut'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Incidente Compartido por Víctima</h2><p>Reportes / Vista autorizada</p></div>
+   <div class='reportActions'>
+    <label class='inp' style='width:250px;height:38px;font-size:12px'><svg class='i' style='width:15px;height:15px'><use href='#srch'/></svg><input id='aq' placeholder='Ingresar código de acceso' aria-label='Código de acceso'></label>
+    <button class='btn ghost' id='printAllActs' type='button'><svg class='i'><use href='#prn'/></svg>Imprimir resumen de actas</button>
+    <button class='bk' data-go='rep'><svg class='i' style='width:16px;height:16px'><use href='#back'/></svg>Generador PDF</button>
+   </div>
+  </header>
+  <div class='body'>
+   <div class='meta'><span>Datos de demostración · No corresponde a un caso real</span><span class='pill'>Vista autorizada · Simulación</span></div>
+   <div class='card' style='padding:0;overflow:hidden'>
+    <div class='at'><svg class='i' style='width:16px;height:16px'><use href='#shield'/></svg>Atención: Datos compartidos con autorización explícita de la usuaria<span id='ic' style='margin-left:auto;color:var(--mu);font-size:11px'></span></div>
+    <div class='ab'>
+     <div class='g2' style='grid-template-columns:1.3fr 1fr'><div class='bx'><small>Fecha:</small><b id='ia'>15 de septiembre de 2026</b></div><div class='bx'><small>Hora:</small><b id='ih'>18:30</b></div></div>
+     <div class='bx'><small>Zona referencial:</small><b id='iz'>Parque Central · Área pública de referencia</b></div>
+     <b style='font-size:13px;margin-top:6px'>Descripción del hecho</b>
+     <div class='ds'><span id='id1'>[Aquí se mostrará la descripción compartida por la usuaria.]</span><small id='id2'>Texto de posición para esta demostración. No contiene un testimonio real ni información que permita identificar a una persona.</small></div>
+    </div>
+   </div>
+   <div class='fr'><span>Zona referencial, no domiciliaria. Sin nombres ni datos personales.</span><button class='btn ghost' id='pr'><svg class='i'><use href='#prn'/></svg>Imprimir reporte para acta</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8. Gestión de registros -->
+<section class='screen app' id='reg'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Gestión de Registros</h2><p>Distrito Central · Centralización y revisión de datos faltantes</p></div>
+   <div class='date'><svg class='i' style='width:16px;height:16px'><use href='#cal'/></svg>01 – 30 sep 2026<svg class='i' style='width:14px;height:14px'><use href='#down'/></svg></div>
+  </header>
+  <div class='body'>
+   <div class='meta'><span>● Registros de muestra anónimos · Septiembre 2026</span><span>Sin nombres ni datos de víctimas</span></div>
+   <div class='regFilters'>
+    <div class='filterLine channelLine'><b>Canal de origen</b><div class='filterChoices originChoices'><button class='cp on' data-c=''><svg class='i'><use href='#chk'/></svg>Todos</button><button class='cp' data-c='Llamada'><svg class='i'><use href='#chk'/></svg>Llamada</button><button class='cp' data-c='Serenazgo'><svg class='i'><use href='#chk'/></svg>Serenazgo</button><button class='cp' data-c='App'><svg class='i'><use href='#chk'/></svg>App</button></div><div class='filterActions'><button type='button' class='wb' id='missingToggle' aria-pressed='false'><svg class='i'><use href='#warn'/></svg><span id='wn'>6 celdas por completar</span></button><button class='bn' id='nr'><svg class='i' style='width:16px;height:16px'><use href='#plus'/></svg>Registrar incidente</button></div></div>
+    <div class='filterLine'><b>Zona</b><div class='filterChoices' id='zoneChoices'></div></div>
+    <div class='filterLine'><b>Tipo de incidente</b><div class='filterChoices' id='typeChoices'></div></div>
+    <div class='filterLine'><b>Fecha específica</b><div class='datePick'><input type='date' id='filterDate' aria-label='Filtrar por fecha'><button type='button' class='dateTrigger' id='filterCalendar' aria-label='Abrir calendario de filtro'><svg class='i'><use href='#cal'/></svg></button></div><button class='btn clearFilters' id='clearFilters' type='button'><svg class='i'><use href='#x'/></svg>Limpiar filtros</button></div>
+   </div>
+   <div class='card' style='padding:0;overflow:hidden'>
+    <div class='rh'><b>Registros por canal</b><span id='rc'>8 registros de muestra · Todos los canales</span></div>
+    <div class='tw rt'><table><thead><tr><th>ID</th><th>Origen</th><th>Fecha</th><th>Hora</th><th>Zona</th><th>Tipo</th></tr></thead><tbody id='rb'></tbody></table></div>
+    <div class='rf'><span><svg class='i'><use href='#pen'/></svg>Completa únicamente datos respaldados por la fuente.</span><span id='pg'>‹ 1–8 de 8 ›</span></div>
+   </div>
+   <div class='nt'><svg class='i'><use href='#info'/></svg><span>«Sin información» indica un dato desconocido, no cero reportes ni baja incidencia. Los valores faltantes se mantienen visibles hasta su revisión.</span></div>
+   <div class='foot'><svg class='i'><use href='#lock'/></svg>Acceso institucional restringido · Edición orientada a calidad de datos, sin identificación personal</div>
+  </div>
+ </div>
+</section>
+
+<div class='ov' id='ov' role='dialog' aria-modal='true' aria-labelledby='mt'>
+ <div class='md'>
+  <div class='mhd'><div><h3 id='mt'>Registrar / Editar Incidente Centralizado</h3><small>Formulario de demostración · Registro sin identificación personal</small></div><button id='mx' aria-label='Cerrar'><svg class='i'><use href='#x'/></svg></button></div>
+  <div class='mbd'>
+   <div><label for='fo'>Canal de Origen (Ej. Llamada, Serenazgo, App)</label><div class='inp'><select id='fo'><option>Llamada</option><option>Serenazgo</option><option>App</option><option>Patrullaje</option><option>Comentarios vecinales</option><option>Otra fuente</option></select><svg class='i'><use href='#down'/></svg></div></div>
+   <div class='mg'>
+    <div><label for='ff'>Fecha</label><div class='uk'><div class='inp'><input id='ff' type='date' placeholder='Sin información' disabled></div><label class='ck2'><input type='checkbox' id='fu' checked>Desconocido (Sin información)</label></div></div>
+    <div><label for='fh'>Hora</label><div class='uk'><div class='inp'><input id='fh' type='time' placeholder='Sin información' disabled></div><label class='ck2'><input type='checkbox' id='fk' checked>Desconocido (Sin información)</label></div></div>
+    <div><label for='fz'>Zona</label><div class='inp'><select id='fz'></select><svg class='i'><use href='#down'/></svg></div></div>
+    <div><label for='ftp'>Tipo de Incidente</label><div class='inp'><select id='ftp'></select><svg class='i'><use href='#down'/></svg></div></div>
+   </div>
+   <p class='mn'>Los datos desconocidos se conservan sin información. No se completan con valores estimados.</p>
+  </div>
+  <div class='mf'><button class='btn ghost' id='mc'>Cancelar</button><button class='btn lt' id='ms'>Guardar Reporte</button></div>
+ </div>
+</div>
+
+<!-- 9. Directorio de servicios -->
+<section class='screen app' id='dir'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Directorio de Servicios de Atención</h2><p>Distrito Central · Lectura descriptiva, sin inferencia causal</p></div>
+   <div class='date'><svg class='i' style='width:16px;height:16px'><use href='#cal'/></svg>Escenario de demostración<svg class='i' style='width:14px;height:14px'><use href='#down'/></svg></div>
+  </header>
+  <div class='body'>
+   <label class='inp' style='height:46px;font-size:13px'><svg class='i' style='width:16px;height:16px'><use href='#srch'/></svg><input id='dq' placeholder='Buscar institución o servicio…' aria-label='Buscar institución o servicio' autocomplete='off'></label>
+   <div class='g2' id='dg'></div>
+   <p class='sub' id='dn' hidden></p>
+  </div>
+ </div>
+</section>
+
+<div class='ov' id='ov2' role='dialog' aria-modal='true' aria-labelledby='dt'>
+ <div class='md'>
+  <div class='mhd'><div><h3 id='dt'></h3><small>Datos de referencia · Verifica en el canal oficial</small></div><button id='dx2' aria-label='Cerrar'><svg class='i'><use href='#x'/></svg></button></div>
+  <div class='mbd' id='db'></div>
+  <div class='mf'><a class='btn call' id='dcl' href='#'><svg class='i'><use href='#phone'/></svg>Llamar</a><button class='btn lt' id='dc2'>Cerrar</button></div>
+ </div>
+</div>
+
+<div class='ov' id='ov3' role='dialog' aria-modal='true' aria-labelledby='vt'>
+ <div class='md' style='width:min(100%,620px)'>
+  <div class='mhd'><div><h3 id='vt'></h3><small>Registro de muestra · Sin identificación personal</small></div><button id='vx' aria-label='Cerrar'><svg class='i'><use href='#x'/></svg></button></div>
+  <div class='mbd' id='vb'></div>
+  <div class='mf'><button class='btn ghost' id='ve'>Editar</button><button class='btn lt' id='vc'>Cerrar</button></div>
+ </div>
+</div>
+
+<div class='toast' id='ts' role='status'></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const ic=n=>'<svg class="i"><use href="#'+n+'"/></svg>';
+
+// Marca y navegación compartidas
+$$('#map .side,#cmp .side,#rep .side,#aut .side,#reg .side,#dir .side').forEach(s=>s.innerHTML=$('#dash .side').innerHTML);$('#cmp .nav').dataset.on=1;$('#map .nav').dataset.on=2;$('#rep .nav').dataset.on=3;$('#aut .nav').dataset.on=3;$('#reg .nav').dataset.on=4;$('#dir .nav').dataset.on=5;
+$$('.brand').forEach(b=>b.innerHTML='<div class="bi">'+ic('shield')+'</div><div><b>Acompaña</b><span>PORTAL INSTITUCIONAL</span></div>');
+const go=['dash','cmp','map','aut','reg','dir'],items=[['grid','Resumen'],['','Comparativa'],['map','Mapa de Incidencias'],['file','Reportes'],['','Gestión de registros'],['bld','Directorio']];
+$$('.nav').forEach(n=>{const on=n.dataset.on;n.innerHTML=items.map((t,i)=>'<a'+(on!==undefined&&go[i]?' data-go='+go[i]+' tabindex=0 role=link':'')+(' class="'+[on==i?'on':'',t[0]?'':'sub',(on==1&&!i)||(on==4&&i==3)?'par':''].join(' ')+'"')+'>'+(t[0]?ic(t[0]):'')+t[1]+'</a>').join('')});
+
+// Cambio de pantalla (copia de la barra de resumen para reiniciar la animación)
+function show(id){
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  scrollTo(0,0);closeDr();
+}
+
+// 1 → 2: pantalla de carga y luego acceso
+const loadTimer=setTimeout(()=>show('login'),2600);
+$('#skipLoad').addEventListener('click',()=>{clearTimeout(loadTimer);show('login')});
+
+// 2 → 3: el correo es opcional (si se escribe debe ser nombre@gmail.com); la casilla de términos es obligatoria
+const em=$('#em'),ck=$('#ck'),al=$('#al'),ckw=ck.closest('.chk');
+const okMail=v=>/^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(v);
+function clr(){em.parentNode.classList.remove('err');em.removeAttribute('aria-invalid');ckw.classList.remove('err');al.classList.remove('on')}
+em.addEventListener('input',clr);ck.addEventListener('change',clr);
+$('#f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=em.value.trim(),badMail=v!==''&&!okMail(v),noTerms=!ck.checked,msg=[];
+ clr();
+ if(badMail){em.parentNode.classList.add('err');em.setAttribute('aria-invalid','true');msg.push('Error al iniciar sesión','Revisa tu correo: debe tener el formato nombre@gmail.com.')}
+ if(noTerms){ckw.classList.add('err');msg.push('Debe marcar la casilla de términos y condiciones.')}
+ if(msg.length){al.innerHTML='<b>'+msg[0]+'</b>'+msg.slice(1).map(m=>'<span>'+m+'</span>').join('');al.classList.add('on');(badMail?em:ck).focus();return}
+ show('dash');
+});
+$$('.out').forEach(b=>b.onclick=()=>show('login'));
+
+// Mostrar/ocultar contraseña
+$('#eye').onclick=()=>{
+  const p=$('#pw'),h=p.type==='password';
+  p.type=h?'text':'password';
+  $('#slash').style.display=h?'none':'';
+};
+$('#ck').onchange=e=>$('#hint').textContent='Obligatorio para ingresar · '+(e.target.checked?'Casilla marcada':'Casilla sin marcar');
+
+// ===== Mapa de incidencias =====
+// [zona, x, y, [verbal, seguimiento, físico]] sobre el lienzo del mapa
+const Z=[['Estación Norte',381,84,[21,10,5]],['Parque Central',114,115,[11,5,2]],['Paradero Central',236,252,[9,4,2]],['Mercado',138,320,[17,7,4]],['Av. Central',398,357,[12,6,3]],['Centro',478,446,[6,2,2]]];
+// Peso por hora: 61% entre 18:00 y 22:00
+const HW=Array.from({length:24},(_,h)=>h>=18&&h<22?[.16,.17,.16,.12][h-18]:.39/20);
+const F={t:[1,1,1],a:0,b:24};let sel=-1,zm=1,tm;
+const cnt=z=>Math.round(z[3].reduce((s,v,k)=>s+(F.t[k]?v:0),0)*HW.slice(F.a,F.b).reduce((s,v)=>s+v,0));
+const p2=h=>String(h).padStart(2,'0')+':00';
+function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2800)}
+(function(){
+ const xs=[0,73,195,323,447,580],ys=[0,87,183,283,385,485,525];let s='',r='';
+ for(let i=0;i<5;i++)for(let j=0;j<6;j++){const x0=i?xs[i]+5:-10,x1=i<4?xs[i+1]-5:590,y0=j?ys[j]+5:-10,y1=j<5?ys[j+1]-5:535;
+  s+=`<rect x='${x0}' y='${y0}' width='${x1-x0}' height='${y1-y0}' rx='4' fill='${i==3&&j==1?'#2a3836':'#262734'}'/>`}
+ xs.slice(1,5).forEach(x=>r+=`M${x} 87V485`);ys.slice(1,6).forEach(y=>r+=`M73 ${y}H447`);
+ s+=`<path d='${r}' stroke='#33344a' stroke-width='7' fill='none'/><rect x='73' y='87' width='374' height='398' fill='none' stroke='#454660' stroke-width='8'/>`;
+ s+="<path d='M25 530 160 366 540-5' fill='none' stroke='#4a4b62' stroke-width='13' stroke-linecap='round'/><path d='M25 530 160 366 540-5' fill='none' stroke='#2f3045' stroke-width='5'/>";
+ [['ESTACIÓN NORTE',311,58],['CALLE UNIÓN',72,92],['MERCADO',40,231],['PARQUE CENTRAL',385,138],['AV. CENTRAL',230,428],['CENTRO',403,438]].forEach(l=>s+=`<text x='${l[1]}' y='${l[2]}' text-anchor='middle' font-size='9' letter-spacing='.5' fill='#6d6f86'>${l[0]}</text>`);
+ s+="<rect x='158' y='276' width='94' height='20' rx='5' fill='#1b1c26' stroke='#4a4b62'/><text x='205' y='289' text-anchor='middle' font-size='9' fill='#e9e4f7'>Paradero Central</text><path d='M478 490h58' stroke='#8b8da3' stroke-width='2'/><text x='478' y='481' font-size='9' fill='#8b8da3'>200 m</text>";
+ $('#bg').innerHTML=s;
+})();
+function draw(){
+ const c=Z.map(z=>cnt(z)),v=Z.map((_,i)=>i).filter(i=>c[i]>0);let g='',k='';
+ v.forEach(i=>{const x=Z[i][1],y=Z[i][2],h=c[i]>=21;
+  g+=`<circle cx='${x}' cy='${y}' r='${28+c[i]*1.3}' fill='url(#hg)'/>`;
+  k+=`<g class='cl' tabindex='0' role='button' data-i='${i}' aria-label='${Z[i][0]}, ${c[i]} reportes'>${sel==i?`<circle cx='${x}' cy='${y}' r='26' fill='none' stroke='#b79ee3' stroke-opacity='.5' stroke-width='2'/>`:''}<circle class='c' cx='${x}' cy='${y}' r='20' fill='${h?'#b79ee3':'#1f2030'}' stroke='#b79ee3' stroke-width='1.6'/><text x='${x}' y='${y+5}' text-anchor='middle' font-size='14' font-weight='600' fill='${h?'#241c3d':'#e9e4f7'}'>${c[i]}</text></g>`});
+ $('#dy').innerHTML=g+k;
+ const n=c.reduce((s,a)=>s+a,0),on=['Verbal','Seguimiento','Físico'].filter((_,j)=>F.t[j]);
+ $('#cnt').textContent=n+' reportes · '+v.length+' agrupaciones';
+ $('#sn').textContent=n+' reportes en la vista';
+ $('#ss').textContent=(on.length==3?'Todos los tipos':on.join(', ')||'Ningún tipo')+' · '+(F.a==0&&F.b==24?'Todo el día':p2(F.a)+' – '+p2(F.b))+' · Septiembre 2026';
+}
+function tip(i){const t=$('#tip');if(i<0){t.setAttribute('visibility','hidden');return}const x=Z[i][1],y=Z[i][2],tx=t.lastElementChild,r=t.firstElementChild;tx.textContent=Z[i][0]+' · '+cnt(Z[i])+' reportes';tx.setAttribute('x',x);tx.setAttribute('y',y+44);t.setAttribute('visibility','visible');const b=tx.getBBox();r.setAttribute('x',b.x-10);r.setAttribute('y',b.y-5);r.setAttribute('width',b.width+20);r.setAttribute('height',b.height+10)}
+function openDr(i){sel=i;tip(-1);draw();const z=Z[i];$('#dz').textContent=z[0];$('#zt').textContent=z[0]+' · Septiembre 2026';$('#zs').textContent=cnt(z)+' reportes · Datos de demostración';updSt();$('#dr').classList.add('on');$('#tx').focus()}
+function closeDr(){sel=-1;$('#dr').classList.remove('on');draw()}
+const dy=$('#dy'),hit=e=>{const g=e.target.closest('.cl');return g?+g.dataset.i:-1};
+dy.addEventListener('mouseover',e=>tip(hit(e)));dy.addEventListener('mouseout',()=>tip(-1));
+dy.addEventListener('focusin',e=>tip(hit(e)));dy.addEventListener('focusout',()=>tip(-1));
+dy.addEventListener('click',e=>{const i=hit(e);if(i>=0)openDr(i)});
+dy.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const i=hit(e);if(i>=0)openDr(i)}});
+$('#dx').onclick=closeDr;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)show(a.dataset.go)});
+document.addEventListener('keydown',e=>{const a=e.target.closest&&e.target.closest('[data-go]');if(e.key==='Enter'&&a)show(a.dataset.go);if(e.key==='Escape')closeDr()});
+// Zoom
+const zs=()=>$('#mv').setAttribute('transform','translate(290 262) scale('+zm+') translate(-290 -262)');
+$('#zi').onclick=()=>{zm=Math.min(2,zm+.25);zs()};$('#zo').onclick=()=>{zm=Math.max(1,zm-.25);zs()};$('#zr').onclick=()=>{zm=1;zs()};
+// Franja horaria (dos controles que no se cruzan)
+const r0=$('#r0'),r1=$('#r1'),rg=$('.rng');
+function rs(e){if(e&&e.target===r0&&+r0.value>=+r1.value)r0.value=Math.max(0,r1.value-1);if(e&&e.target===r1&&+r1.value<=+r0.value)r1.value=Math.min(24,+r0.value+1);$('#h0').textContent=p2(r0.value);$('#h1').textContent=p2(r1.value);rg.style.setProperty('--a',r0.value/24);rg.style.setProperty('--b',r1.value/24)}
+r0.oninput=r1.oninput=rs;
+$('#ap').onclick=()=>{F.t=[...$$('.ft input')].map(c=>+c.checked);F.a=+r0.value;F.b=+r1.value;draw();toast('Filtros aplicados.')};
+$('#pdf').onclick=()=>{toast('Preparando PDF…');setTimeout(()=>{try{print()}catch(e){}},400)};
+// Fecha y hora tomadas del dispositivo (zona horaria local del usuario)
+function stamp(){const n=new Date(),p=x=>String(x).padStart(2,'0');return{f:n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate()),h:p(n.getHours())+':'+p(n.getMinutes()),v:p(n.getDate())+'/'+p(n.getMonth()+1)+'/'+n.getFullYear()}}
+function updSt(){const s=stamp();$('#st').textContent='Se registrará automáticamente: '+s.v+' · '+s.h+' (hora del dispositivo)'}
+setInterval(()=>{if($('#dr').classList.contains('on'))updSt()},15000);
+// Bitácora de zona
+$('#tx').oninput=e=>$('#cc').textContent=e.target.value.length+' / 1.000 caracteres';
+$('#sv').onclick=()=>{const t=$('#tx'),o=$('#or'),ty=$('#mapType');if(!t.value.trim())return toast('Escribe el resumen de hallazgos antes de guardar.');if(!ty.value)return toast('Selecciona el tipo de incidente.');if(!o.value)return toast('Selecciona el origen de la información.');const s=stamp();R.push({id:'R-'+String(R.length+1).padStart(3,'0'),o:o.value,f:s.f,h:s.h,z:Z[sel][0],t:ty.value,d:t.value.trim()});INC.push({c:'ACC-'+String(INC.length+1).padStart(4,'0'),f:s.f,h:s.h,z:Z[sel][0],d:t.value.trim(),o:o.value,t:ty.value});ri();ch=[];$$('.cp[data-c]').forEach(x=>x.classList.toggle('on',!x.dataset.c));rr();renderSummary();toast('Guardado en la bitácora de '+Z[sel][0]+' y en Gestión de registros ('+s.v+' · '+s.h+').');t.value=o.value=ty.value='';$('#cc').textContent='0 / 1.000 caracteres';closeDr()};
+draw();
+
+// Comparativa: gráficas de línea A y B (misma escala para A y B)
+function lc(id,d,col,mx,st,lab){
+ const n=d.length,X=i=>n>1?40+i*280/(n-1):180,Y=v=>160-v*150/mx;let s='';
+ Array.from({length:mx/st+1},(_,k)=>k*st).forEach(v=>s+=`<line x1='30' x2='335' y1='${Y(v)}' y2='${Y(v)}' stroke='#34364a'/><text x='22' y='${Y(v)+3}' text-anchor='end' font-size='9' fill='#9b9db3'>${v}</text>`);
+ s+=`<polyline points='${d.map((v,i)=>X(i)+','+Y(v)).join(' ')}' fill='none' stroke='${col}' stroke-width='2' stroke-linejoin='round'/>`;
+ d.forEach((v,i)=>s+=`<circle cx='${X(i)}' cy='${Y(v)}' r='2.5' fill='${col}'/>${n>14?'':`<text x='${X(i)}' y='${Y(v)-8}' text-anchor='middle' font-size='9' fill='#e9e4f7'>${v}</text>`}`);
+ lab.forEach(l=>s+=`<text x='${X(l[1])}' y='178' text-anchor='middle' font-size='9' fill='#9b9db3'>${l[0]}</text>`);
+ $(id).innerHTML=s;
+}
+// Períodos editables: sin datos reales, las series se simulan (la misma fecha siempre da la misma serie)
+// Cada período se define con UNA fecha de inicio y abarca 30 días (se corta en la fecha de hoy del dispositivo). Rango permitido: 01/01/2020 hasta hoy
+const D0={a:'2026-09-01',b:'2026-10-01'},LV={a:'2026-09-01',b:'2026-10-01'},MIN='2020-01-01',M3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const hoy=()=>stamp().f;
+const fin=a=>{const e=add(a,29),h=hoy();return e>h?h:e};
+const fx=s=>{const[y,m,d]=s.split('-');return +d+' '+M3[m-1]+' '+y};
+const rgp=(a,b)=>fx(a)+' – '+fx(b);
+const PRE={'2026-09-01|2026-09-30':[8,12,10,14,9,16,11,18,13,17],'2026-10-01|2026-10-30':[7,10,8,12,9,11,7,13,10,13]};
+const nd=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
+const add=(a,o)=>{const d=new Date(a);d.setUTCDate(d.getUTCDate()+o);return d.toISOString().slice(0,10)};
+const lbl=(a,b,i)=>add(a,3*i).slice(8)+'-'+add(a,Math.min(3*i+2,nd(a,b)-1)).slice(8);
+function rnd(k){let s=0;for(const c of k)s=(s*31+c.charCodeAt(0))>>>0;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
+function ser(a,b){const k=a+'|'+b;if(PRE[k])return PRE[k];const n=Math.ceil(nd(a,b)/3),r=rnd(k);let v=6+r()*8;const o=[];for(let i=0;i<n;i++){v=Math.min(20,Math.max(3,v+(r()-.5)*8));o.push(Math.round(v))}return o}
+function rcmp(){
+ const s0=x=>$('#'+x+'0').value||D0[x],P=['a','b'].map(x=>[s0(x),fin(s0(x))]),S=P.map(p=>ser(p[0],p[1])),mv=Math.max(...S.flat()),st=mv>25?10:5,mx=Math.max(20,Math.ceil(mv/st)*st);
+ [0,1].forEach(k=>{
+  const[a,b]=P[k],d=S[k],n=d.length,tot=d.reduce((s,v)=>s+v,0),id='ab'[k],lab=[...new Set([0,Math.floor((n-1)/2),n-1])].map(i=>[lbl(a,b,i),i]);
+  lc('#c'+id,d,k?'#d6d6e2':'#b79ee3',mx,st,lab);
+  $('#t'+id).textContent=tot;
+  $('#l'+id).textContent=k?'B · Simulación ilustrativa, '+nd(a,b)+' días':'A · Distribución ilustrativa, total base '+tot;
+ });
+ $('#sa').textContent=(PRE[P[0].join('|')]?'Base de demostración':'Muestra simulada')+' · '+rgp(...P[0]);$('#sb').textContent=rgp(...P[1])+' · Muestra simulada · No es evidencia real';
+ $('#sc').textContent='Misma escala · A: '+nd(...P[0])+' días · B: '+nd(...P[1])+' días';
+}
+function limCmp(){
+ const a=$('#a0'),b=$('#b0'),h=hoy();
+ a.min=MIN;a.max=add(h,-1);
+ b.min=add(a.value||D0.a,1);b.max=h;
+}
+function chg(x,f2){
+ const i=$('#'+x+'0'),hi=hoy(),a=$('#a0'),b=$('#b0');
+ if(!i.value){if(f2)i.value=LV[x];limCmp();return}
+ const min=x==='b'?add(a.value||D0.a,1):MIN,max=x==='a'?add(hi,-1):hi;
+ if(i.value<min||i.value>max){
+  i.value=LV[x];
+  toast(x==='b'?'El período B debe empezar después del período A y no puede superar hoy.':'El período A debe estar entre el 01/01/2020 y ayer.');
+  limCmp();return
+ }
+ LV[x]=i.value;
+ if(x==='a'&&b.value<=i.value){b.value=add(i.value,1);LV.b=b.value}
+ limCmp();rcmp();
+}
+['a','b'].forEach(x=>{const i=$('#'+x+'0');i.value=D0[x];i.addEventListener('change',()=>chg(x,false));i.addEventListener('blur',()=>chg(x,true))});
+limCmp();rcmp();
+
+// ===== Reportes =====
+const MS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+$('#gm').innerHTML=MS.map((m,i)=>`<option${i==8?' selected':''}>${m}</option>`).join('');
+$('#gg').onclick=()=>{$('#dj').textContent=$('#gj').value+' · '+$('#gm').value+' '+$('#gy').value;toast('Vista previa actualizada. No se exporta ningún archivo.')};
+$('#aq').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.trim().toUpperCase(),i=INC.findIndex(x=>x.c===q);if(i<0)return toast('No se encontró un incidente con ese código.');const w=il.children[i];w.scrollIntoView({behavior:'smooth',block:'start'});w.classList.add('hl');setTimeout(()=>w.classList.remove('hl'),2200);toast('Incidente '+INC[i].c+' encontrado.')});
+$('#pr').onclick=()=>show('rep');
+
+// ===== Gestión de registros =====
+const MO=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const R=[
+ {id:'R-001',o:'App',f:'2026-09-30',h:'21:08',z:'Estación Norte',t:'Verbal'},
+ {id:'R-002',o:'Llamada',f:'2026-09-30',h:null,z:'Paradero Central',t:'Verbal'},
+ {id:'R-003',o:'Serenazgo',f:'2026-09-29',h:'20:46',z:null,t:'Seguimiento'},
+ {id:'R-004',o:'App',f:'2026-09-29',h:'18:35',z:'Av. Central',t:null},
+ {id:'R-005',o:'Llamada',f:null,h:null,z:'Parque Central',t:'Verbal'},
+ {id:'R-006',o:'Serenazgo',f:'2026-09-28',h:'17:22',z:'Centro',t:'Físico'},
+ {id:'R-007',o:'Llamada',f:'2026-09-27',h:'20:46',z:null,t:'Seguimiento'},
+ {id:'R-008',o:'App',f:'2026-09-26',h:'19:05',z:'Mercado',t:'Verbal'}];
+let ch=[],filterZones=[],filterTypes=[],missingOnly=false,ed=null;
+const fd=s=>{const[a,b,c]=s.split('-');return +c+' '+MO[b-1]+' '+a};
+const PE=`<svg class='i' style='width:13px;height:13px'><use href='#pen'/></svg>`;
+const sc=(r,v)=>'<td>'+(v||`<span class=si>Sin información</span><button class=pe data-e=${r.id} aria-label=Completar>${PE}</button>`)+'</td>';
+function rr(){
+ const date=$('#filterDate').value;
+ const L=R.filter(r=>(!ch.length||ch.includes(r.o))&&(!date||r.f===date)&&(!filterZones.length||filterZones.includes(r.z||'__missing__'))&&(!filterTypes.length||filterTypes.includes(r.t||'__missing__'))&&(!missingOnly||[r.f,r.h,r.z,r.t].some(x=>!x)));
+ const m=L.reduce((s,r)=>s+[r.f,r.h,r.z,r.t].filter(x=>!x).length,0);
+ $('#rb').innerHTML=L.map(r=>`<tr data-v=${r.id}><td><button class=idb>${r.id}</button></td><td>${r.o}</td>${sc(r,r.f&&fd(r.f))}${sc(r,r.h)}${sc(r,r.z)}${sc(r,r.t)}</tr>`).join('');
+ $('#wn').textContent=m?m+(m==1?' celda por completar':' celdas por completar'):'Sin celdas por completar';
+ const channels=ch.length?ch.join(', '):'Todos los canales';
+ $('#rc').textContent=L.length+' registros · '+channels+(date?' · '+fd(date):'')+(filterZones.length?' · Zona: '+filterZones.map(x=>x==='__missing__'?'Sin información':x).join(', '):'')+(filterTypes.length?' · Tipo: '+filterTypes.map(x=>x==='__missing__'?'Sin clasificar':x).join(', '):'')+(missingOnly?' · Información pendiente':'');
+ $('#pg').textContent='‹ 1–'+L.length+' de '+L.length+' ›';
+}
+$$('.cp[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(!c)ch=[];else ch=ch.includes(c)?ch.filter(x=>x!==c):[...ch,c];$$('.cp[data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c?ch.includes(x.dataset.c):!ch.length));rr()});
+$('#filterDate').addEventListener('change',rr);
+$('#filterCalendar').onclick=()=>{const i=$('#filterDate');if(i.showPicker)i.showPicker();else i.focus()};
+$('#missingToggle').onclick=()=>{missingOnly=!missingOnly;$('#missingToggle').classList.toggle('on',missingOnly);$('#missingToggle').setAttribute('aria-pressed',String(missingOnly));rr()};
+$('#zoneChoices').addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(!b)return;const v=b.dataset.zone;filterZones=filterZones.includes(v)?filterZones.filter(x=>x!==v):[...filterZones,v];b.classList.toggle('on',filterZones.includes(v));rr()});
+$('#typeChoices').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;const v=b.dataset.type;filterTypes=filterTypes.includes(v)?filterTypes.filter(x=>x!==v):[...filterTypes,v];b.classList.toggle('on',filterTypes.includes(v));rr()});
+$('#clearFilters').onclick=()=>{$('#filterDate').value='';ch=[];filterZones=[];filterTypes=[];missingOnly=false;$('#missingToggle').classList.remove('on');$('#missingToggle').setAttribute('aria-pressed','false');$$('.cp[data-c]').forEach(x=>x.classList.toggle('on',!x.dataset.c));$$('#zoneChoices .cp,#typeChoices .cp').forEach(x=>x.classList.remove('on'));rr()};
+$('#rb').addEventListener('click',e=>{const pe=e.target.closest('.pe');if(pe)return openMd(pe.dataset.e);const tr=e.target.closest('tr[data-v]');if(tr)openVw(tr.dataset.v)});
+$('#fz').innerHTML=`<option value=''>Sin información</option>`+['Estación Norte','Paradero Central','Mercado','Av. Central','Parque Central','Centro'].map(z=>`<option>${z}</option>`).join('');
+$('#ftp').innerHTML=`<option value=''>Sin clasificar</option>`+['Verbal','Seguimiento','Físico'].map(z=>`<option>${z}</option>`).join('');
+const availableZones=[...new Set([...Z.map(z=>z[0]),...R.map(r=>r.z).filter(Boolean)])];
+const choice=(attr,val,label)=>"<button type='button' class='cp filterChoice' data-"+attr+"='"+val+"'><svg class='i'><use href='#chk'/></svg>"+label+"</button>";
+$('#zoneChoices').innerHTML=availableZones.map(z=>choice('zone',z,z)).join('');
+$('#typeChoices').innerHTML=['Verbal','Seguimiento','Físico'].map(t=>choice('type',t,t)).join('');
+// Si el dato es desconocido, el campo queda vacío y bloqueado: nunca se rellena con valores estimados
+function unk(i,u,ty){i.disabled=u.checked;i.type=u.checked?'text':ty;if(u.checked)i.value='';i.placeholder='Sin información'}
+$('#fu').onchange=()=>unk($('#ff'),$('#fu'),'date');$('#fk').onchange=()=>unk($('#fh'),$('#fk'),'time');
+function openMd(id){
+ const now=stamp();ed=id?R.find(r=>r.id===id):null;const r=ed||{o:'Llamada',f:now.f,h:now.h,z:null,t:null};
+ $('#fo').value=r.o||'';
+ $('#fu').checked=!r.f;unk($('#ff'),$('#fu'),'date');if(r.f)$('#ff').value=r.f;
+ $('#fk').checked=!r.h;unk($('#fh'),$('#fk'),'time');if(r.h)$('#fh').value=r.h;
+ $('#fz').value=r.z||'';$('#ftp').value=r.t||'';
+ $('#ov').classList.add('on');$('#fo').focus();
+}
+function closeMd(){$('#ov').classList.remove('on')}
+$('#nr').onclick=()=>openMd();
+$('#mc').onclick=$('#mx').onclick=closeMd;
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeMd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMd()});
+$('#ms').onclick=()=>{
+ const v={o:$('#fo').value||null,f:$('#fu').checked?null:$('#ff').value||null,h:$('#fk').checked?null:$('#fh').value||null,z:$('#fz').value||null,t:$('#ftp').value||null};
+ const missing=[];if(!v.f)missing.push('la fecha');if(!v.h)missing.push('la hora');if(!v.z)missing.push('la zona');if(!v.t)missing.push('el tipo de incidente');if(!v.o)missing.push('el canal de origen');
+ if(missing.length){const q=missing.length===1?'¿Estás seguro de registrar el incidente sin '+missing[0]+'?':'¿Estás seguro de registrar el incidente sin estos datos: '+missing.join(', ')+'?';if(!confirm(q))return}
+ if(ed)Object.assign(ed,v);else R.push({id:'R-'+String(R.length+1).padStart(3,'0'),...v});
+ ch=[];$$('.cp[data-c]').forEach(x=>x.classList.toggle('on',!x.dataset.c));
+ closeMd();rr();renderSummary();toast('Reporte guardado.');
+};
+rr();
+
+function renderSummary(){
+ const categories=['Verbal','Seguimiento','Físico'];
+ const palette=['#b79ee3','#8a779f','#675f7d','#4e5068','#9d8ac1','#8171a2','#675f7d','#b9a7d8'];
+ const hours=[0,0,0,0],hourLabels=['0–6','6–12','12–18','18–24'];
+ R.forEach(r=>{if(!r.h)return;const h=+r.h.split(':')[0];hours[Math.min(3,Math.floor(h/6))]++});
+ const zoneNames=[...new Set([...Z.map(z=>z[0]),...R.map(r=>r.z).filter(Boolean)])];
+ const zoneLabels=zoneNames;
+ const zoneCounts=zoneLabels.map(z=>z==='Sin información'?R.filter(r=>!r.z).length:R.filter(r=>r.z===z).length);
+ const typeCounts=categories.map(t=>R.filter(r=>(r.t||'Sin clasificar')===t).length);
+ const chart=(labels,values,colors)=>{
+  const max=Math.max(1,...values),top=Math.ceil(max/5)*5||1;
+  return '<div class="yl"><span>'+top+'</span><span>'+Math.ceil(top*.75)+'</span><span>'+Math.ceil(top*.5)+'</span><span>'+Math.ceil(top*.25)+'</span><span>0</span></div><div class="bars">'+labels.map((l,i)=>'<div class="bar" style="height:'+Math.max(values[i]?4:0,values[i]/top*100)+'%;background:'+colors[i%colors.length]+'"><em>'+values[i]+'</em><span>'+l+'</span></div>').join('')+'</div>'
+ };
+ $$('.chartMode').forEach(sel=>{
+  const mode=sel.value,chartId=sel.dataset.chart,title=$('#'+sel.dataset.title),sub=$('#'+sel.dataset.sub);
+  let labels,values,heading,description;
+  if(mode==='hours'){labels=hourLabels;values=hours;heading='Distribución por franja horaria';description='Casos con hora registrada · intervalos de 6 horas'}
+  else if(mode==='zones'){labels=zoneLabels;values=zoneCounts;heading='Distribución por zona';description='Casos registrados por zona'}
+  else{labels=categories;values=typeCounts;heading='Tipos de incidente';description='Casos registrados · Clasificación principal'}
+  title.textContent=heading;sub.textContent=description;
+  $('#'+chartId).innerHTML=chart(labels,values,palette);
+ });
+ const peak=hours.indexOf(Math.max(...hours)),known=hours.reduce((a,b)=>a+b,0);
+ $('#totalCount').textContent=R.length;
+ $('#peakRange').textContent=known?['00:00 - 06:00','06:00 - 12:00','12:00 - 18:00','18:00 - 24:00'][peak]:'Sin datos';
+ $('#peakSub').textContent=known?hours[peak]+' de '+known+' reportes con hora registrada':'No hay horas registradas';
+ const latest=[...R].sort((a,b)=>(b.f||'').localeCompare(a.f||'')||(b.h||'').localeCompare(a.h||'')).slice(0,5);
+ $('#latestRows').innerHTML=latest.map(r=>'<tr data-latest="'+r.id+'"><td>'+(r.f?fd(r.f):'Sin información')+'</td><td>'+(r.h||'Sin información')+'</td><td>'+(r.z||'Sin información')+'</td><td>'+(r.t||'Sin clasificar')+'</td></tr>').join('');
+}
+$$('.chartMode').forEach(sel=>sel.addEventListener('change',renderSummary));$('#latestRows').addEventListener('click',e=>{const row=e.target.closest('[data-latest]');if(row)openVw(row.dataset.latest)});
+$$('.dateTrigger[data-picker]').forEach(b=>b.addEventListener('click',()=>{const input=$('#'+b.dataset.picker);if(input.showPicker)input.showPicker();else input.focus()}));
+renderSummary();
+
+// ===== Directorio =====
+const D=[
+ {n:'Centro de Emergencia Mujer - CEM',d:'Orientación y atención especializada frente a la violencia contra las mujeres.',i:'bld',t:'tel:+5114197260',p:'(01) 419-7260',c:[['Teléfono','(01) 419-7260 (central del MIMP). Para ubicar tu CEM, llama gratis al 100'],['Atención','Gratuita · los CEM en comisarías atienden las 24 horas'],['Dirección','CEM de la comisaría principal de tu distrito (ubícalo con la Línea 100)']]},
+ {n:'Línea 100',d:'Servicio de orientación telefónica sobre violencia familiar y sexual.',i:'chat',t:'tel:100',p:'100',c:[['Teléfono','100 (gratuito desde teléfono fijo o celular)'],['Atención','24 horas, todos los días · Confidencial'],['Idiomas','Castellano, quechua, aimara y awajún'],['Chat 100','chat100.warminan.gob.pe']]},
+ {n:'Línea 105 PNP',d:'Canal de atención de la Policía Nacional para comunicar situaciones que requieren apoyo.',i:'doc',t:'tel:105',p:'105',c:[['Teléfono','105'],['Atención','Emergencias policiales · 24 horas'],['Dirección','Servicio telefónico sin sede; en persona, la comisaría más cercana']]},
+ {n:'Fiscalía',d:'Información sobre denuncias y orientación en el ámbito del Ministerio Público.',i:'inst',t:'tel:+5116255555',p:'(01) 625-5555',c:[['Teléfono','(01) 625-5555 (central telefónica, Lima)'],['Dirección','Sede Central: Av. Abancay, cuadra 5, Lima'],['Sitio web','gob.pe/mpfn'],['Servicio','Orientación y recepción de denuncias']]}];
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function rd(){
+ const q=nz($('#dq').value.trim()),L=D.filter(x=>nz(x.n+' '+x.d).includes(q));
+ $('#dg').innerHTML=L.map(x=>`<div class='card dc'><h3><svg class='i'><use href='#${x.i}'/></svg>${x.n}</h3><p>${x.d}</p><div class='tl'><svg class='i'><use href='#phone'/></svg>${x.p||'Sin número · ver detalles'}</div><div class='acts'><button class='btn ghost' data-d='${D.indexOf(x)}'>Ver detalles de contacto</button>${x.t?`<a class='btn call' href='${x.t}'><svg class='i'><use href='#phone'/></svg>Llamar</a>`:''}</div></div>`).join('');
+ $('#dn').hidden=L.length>0;$('#dn').textContent='No hay servicios que coincidan con la búsqueda.';
+}
+$('#dq').oninput=rd;
+$('#dg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)openDt(+b.dataset.d)});
+function openDt(i){const x=D[i];$('#dt').textContent=x.n;$('#db').innerHTML=`<p style='margin:0;font-size:13px;color:var(--mu)'>${x.d}</p>`+x.c.map(c=>`<div class='bx'><small>${c[0]}</small><b>${c[1]}</b></div>`).join('')+`<p class='mn'>Información de referencia de demostración. Verifica los datos en el canal oficial antes de derivar a una persona.</p>`;$('#dcl').hidden=!x.t;if(x.t)$('#dcl').href=x.t;$('#ov2').classList.add('on');$('#dc2').focus()}
+function closeDt(){$('#ov2').classList.remove('on')}
+$('#dc2').onclick=$('#dx2').onclick=closeDt;
+$('#ov2').addEventListener('click',e=>{if(e.target.id==='ov2')closeDt()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDt()});
+rd();
+
+// ===== Incidente compartido (Reportes) y detalle de registro =====
+const INC=[{c:'ACC-0001',f:'2026-09-15',h:'18:30',z:'Parque Central',d:'',o:''}];
+let vw='';
+const fl=s=>{const[a,b,c]=s.split('-');return +c+' de '+MS[b-1].toLowerCase()+' de '+a};
+// La tarjeta y la fila de impresión del HTML sirven de plantilla: cada bitácora genera su propia copia, en orden de llegada (la nueva queda debajo)
+const ic0=$('#aut .card'),fr0=$('#aut .fr'),il=document.createElement('div');
+il.id='il';il.style.cssText='display:flex;flex-direction:column;gap:36px';ic0.before(il);ic0.remove();fr0.remove();
+function ri(){
+ il.innerHTML='';
+ INC.forEach(x=>{
+  const c=ic0.cloneNode(true),f=fr0.cloneNode(true),w=document.createElement('div'),q=s=>c.querySelector(s);
+  q('#ia').textContent=fl(x.f);q('#ih').textContent=x.h;q('#iz').textContent=x.z+' · Área pública de referencia';q('#ic').textContent='Código: '+x.c;
+  q('#id1').textContent=x.d||'[Aquí se mostrará la descripción compartida por la usuaria.]';
+  q('#id2').textContent=x.d?'Origen de la información: '+x.o+'. Registro de bitácora sin identificación personal.':'Texto de posición para esta demostración. No contiene un testimonio real ni información que permita identificar a una persona.';
+  [c,f].forEach(n=>n.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')));
+  const pb=f.querySelector('button');pb.removeAttribute('data-go');pb.dataset.printIncident=x.c;
+  w.className='inc';w.dataset.c=x.c;w.append(c,f);il.append(w);
+ });
+}
+
+ri();
+
+function escPrint(v){return String(v||'No indicado').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function printDocument(title,body){
+ const w=window.open('','_blank','width=820,height=950');
+ if(!w)return toast('Permite ventanas emergentes para imprimir o guardar como PDF.');
+ w.document.open();
+ w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>'+escPrint(title)+'</title><style>@page{size:A4;margin:16mm}body{font:14px/1.5 Arial,sans-serif;color:#20212a;margin:0}header{border-bottom:2px solid #8b68eb;padding-bottom:12px;margin-bottom:20px}header small{letter-spacing:.12em;color:#706f7b}h1{font-size:22px;margin:8px 0}p{margin:4px 0 14px;color:#555}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{border:1px solid #d8d8df;padding:8px;text-align:left;vertical-align:top}th{background:#f0eef6;font-size:12px}.label{font-weight:bold;width:160px}.desc{white-space:pre-wrap;border:1px solid #d8d8df;padding:12px;min-height:50px}.note{margin-top:20px;border-top:1px solid #ddd;padding-top:9px;font-size:10px;color:#666}</style></head><body>'+body+'</body></html>');
+ w.document.close();setTimeout(()=>{w.focus();w.print()},350)
+}
+function printIncident(code){
+ const x=INC.find(r=>r.c===code);if(!x)return toast('No se encontró el reporte asociado.');
+ const body='<header><small>ACOMPAÑA · PORTAL INSTITUCIONAL</small><h1>Reporte para acta</h1><p>Registro '+escPrint(x.c)+' · Datos anónimos</p></header><table><tbody><tr><th class="label">Fecha</th><td>'+escPrint(x.f?fl(x.f):'')+'</td></tr><tr><th class="label">Hora</th><td>'+escPrint(x.h)+'</td></tr><tr><th class="label">Zona referencial</th><td>'+escPrint(x.z)+'</td></tr><tr><th class="label">Tipo de incidente</th><td>'+escPrint(x.t)+'</td></tr><tr><th class="label">Origen</th><td>'+escPrint(x.o)+'</td></tr></tbody></table><h2>Resumen asociado</h2><div class="desc">'+escPrint(x.d)+'</div><div class="note">Documento anonimizado para uso institucional. No contiene nombres ni domicilios.</div>';
+ printDocument('Reporte '+x.c,body)
+}
+function printSummaryReports(){
+ if(!INC.length)return toast('No hay reportes para imprimir.');
+ const counts=['Verbal','Seguimiento','Físico'].map(t=>'<tr><td>'+t+'</td><td>'+INC.filter(r=>r.t===t).length+'</td></tr>').join('')+'<tr><td>No indicado</td><td>'+INC.filter(r=>!r.t).length+'</td></tr>';
+ const rows=INC.map(x=>'<tr><td>'+escPrint(x.c)+'</td><td>'+escPrint(x.f?fl(x.f):'')+'</td><td>'+escPrint(x.h)+'</td><td>'+escPrint(x.z)+'</td><td>'+escPrint(x.t)+'</td><td>'+escPrint(x.o)+'</td><td>'+escPrint(x.d)+'</td></tr>').join('');
+ const body='<header><small>ACOMPAÑA · PORTAL INSTITUCIONAL</small><h1>Resumen de reportes</h1><p>'+INC.length+' reportes asociados · '+escPrint(stamp().v)+'</p></header><h2>Casos por tipo</h2><table><thead><tr><th>Tipo de incidente</th><th>Cantidad</th></tr></thead><tbody>'+counts+'<tr><th>Total</th><th>'+INC.length+'</th></tr></tbody></table><h2>Detalle de reportes</h2><table><thead><tr><th>Código</th><th>Fecha</th><th>Hora</th><th>Zona</th><th>Tipo</th><th>Origen</th><th>Resumen</th></tr></thead><tbody>'+rows+'</tbody></table><div class="note">Este resumen utiliza únicamente los reportes asociados en la sección Reportes. No incluye registros de Gestión.</div>';
+ printDocument('Resumen de reportes',body)
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-print-incident]');if(b)printIncident(b.dataset.printIncident)});
+$('#printSummary').onclick=$('#printAllActs').onclick=printSummaryReports;
+
+function openVw(id){
+ const r=R.find(x=>x.id===id);vw=id;
+ const g=(l,v)=>`<div class='bx'><small>${l}</small><b>${v||`<span class=si>Sin información</span>`}</b></div>`;
+ $('#vt').textContent=r.id+' · '+r.o;
+ $('#vb').innerHTML=`<div class='mg'>${g('Origen',r.o)}${g('Fecha',r.f&&fd(r.f))}${g('Hora',r.h)}${g('Zona',r.z)}</div>`+g('Tipo de incidente',r.t)+(r.d?`<div class='bx'><small>Descripción</small><b style='font-weight:400;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere'></b></div>`:'');
+ if(r.d)$('#vb>.bx:last-child b').textContent=r.d;
+ $('#ov3').classList.add('on');$('#vc').focus();
+}
+function closeVw(){$('#ov3').classList.remove('on')}
+$('#vc').onclick=$('#vx').onclick=closeVw;
+$('#ve').onclick=()=>{closeVw();openMd(vw)};
+$('#ov3').addEventListener('click',e=>{if(e.target.id==='ov3')closeVw()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVw()});
+
+// Horizonte urbano nocturno generado (sin imágenes externas)
+(function(){
+  let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+  let h='',x=-10;
+  while(x<350){
+    const w=26+r()*34,ht=170+r()*260,y=600-ht;
+    h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+ht+'" fill="hsl(215 22% '+(9+r()*7)+'%)"/>';
+    for(let wx=x+5;wx<x+w-6;wx+=8)for(let wy=y+8;wy<600;wy+=11)
+      if(r()<.2)h+='<rect x="'+wx+'" y="'+wy+'" width="3" height="4" fill="#f3c97a" opacity="'+(.25+r()*.55).toFixed(2)+'"/>';
+    x+=w+2+r()*4;
+  }
+  $('#sky').innerHTML=h;
+})();
+</script>
+</body>
+</html>
