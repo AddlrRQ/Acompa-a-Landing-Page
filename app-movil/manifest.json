@@ -1,0 +1,17 @@
+{
+  "name": "Acompaña",
+  "short_name": "Acompaña",
+  "description": "Movilidad más segura: consulta preventiva, rutas seguras y registros privados.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1A1A24",
+  "theme_color": "#1A1A24",
+  "categories": ["lifestyle", "navigation", "utilities"],
+  "icons": [
+    { "src": "assets/icon-acompana.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-acompana.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

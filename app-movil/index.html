@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1A1A24" id="meta-theme">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Acompaña">
+  <title>Acompaña · Movilidad</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-acompana.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-acompana.svg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="shield" viewBox="0 0 24 24">
+    <path d="M12 2 4 5v6c0 5.2 3.4 9.3 8 11 4.6-1.7 8-5.8 8-11V5l-8-3z" fill="currentColor" opacity=".18"/>
+    <path d="M12 2 4 5v6c0 5.2 3.4 9.3 8 11 4.6-1.7 8-5.8 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="m8.6 12.2 2.6 2.6 4.4-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-diamonds" viewBox="0 0 24 24"><path d="M12 2.5 18.5 9 12 15.5 5.5 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8.5 18.5 15 12 21.5 5.5 15z" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3h3l1.4 4-2 1.4a11 11 0 0 0 5.6 5.6L16 12l4 1.4v3a2 2 0 0 1-2 2A15 15 0 0 1 4.6 5a2 2 0 0 1 2-2z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="stage">
+  <div class="phone" id="phone" data-view="splash">
+
+    <div class="screen">
+
+      <section class="view view--center" data-view="splash">
+        <svg class="logo-xl"><use href="#shield"/></svg>
+        <h1 id="splash-title">Acompaña</h1>
+        <p class="muted">Movilidad</p>
+        <div class="progress" aria-hidden="true"><span></span></div>
+      </section>
+
+      <section class="view" data-view="login" hidden>
+        <div class="pad pad--login">
+          <svg class="logo-lg"><use href="#shield"/></svg>
+          <h1>Acceso a sesión</h1>
+          <p class="muted">Ingresa con tu correo para continuar.</p>
+          <form id="login-form" novalidate>
+            <label class="field"><span>Correo</span>
+              <input id="login-email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="username"></label>
+            <label class="field"><span>Contraseña</span>
+              <input id="login-pass" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password"></label>
+            <label class="check">
+              <input id="login-terms" type="checkbox">
+              <span>Acepto los términos de confidencialidad y reserva legal de las víctimas</span>
+            </label>
+            <small class="tiny muted" id="terms-hint">Marca esta casilla para poder continuar</small>
+            <small class="field__error" id="login-error"></small>
+            <button id="login-btn" class="btn btn--primary btn--block" type="submit" disabled>Ingresar</button>
+            <button id="guest-btn" class="btn btn--outline btn--block" type="button" disabled>Mantener sin sesión iniciada</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" data-view="inicio" hidden>
+        <div class="pad">
+          <header class="topbar">
+            <svg class="logo-sm"><use href="#shield"/></svg>
+            <div><strong id="brand-title">Acompaña</strong><small id="brand-sub">Movilidad</small></div>
+          </header>
+
+          <form id="search-form" class="search" role="search">
+            <input id="search-input" type="search" placeholder="Buscar placa o línea de transporte..." autocomplete="off" autocapitalize="characters" enterkeyhint="search">
+            <button type="submit" aria-label="Buscar"><svg><use href="#i-search"/></svg></button>
+          </form>
+
+          <article class="card">
+            <h2>Tu próximo trayecto</h2>
+            <p class="muted small">Ten a mano los datos de tu transporte.</p>
+            <label class="field mt-sm"><span>Anotar placa al abordar</span>
+              <div class="row">
+                <input id="plate-input" type="text" placeholder="Ej. ABC-123" maxlength="7" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
+                <button id="plate-save" class="btn btn--primary" type="button">Guardar</button>
+              </div>
+            </label>
+            <p class="tiny muted" id="plate-hint">Se guarda solo en tu teléfono y queda disponible aquí abajo.</p>
+            <div id="plates-wrap" hidden>
+              <h4 class="mini-title">Últimas placas anotadas</h4>
+              <ul class="plates" id="plate-list"></ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Línea 24 · Centro</h3>
+            <p class="muted small">Último trayecto · Hoy, 18:32</p>
+            <button id="btn-share-route" class="btn btn--outline btn--block mt-sm" type="button">Compartir mi ruta</button>
+          </article>
+
+          <article class="card">
+            <h3>¿Necesitas una excusa para irte?</h3>
+            <p class="muted small">Recibirás una llamada falsa en unos segundos para alejarte con naturalidad.</p>
+            <button class="btn btn--ghost btn--block mt-sm" data-fake-call type="button">Llamada simulada de escape</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="atajo" hidden>
+        <div class="pad">
+          <header class="appbar">
+            <button class="icon-btn" data-back aria-label="Volver"><svg><use href="#i-back"/></svg></button>
+            <h1>Configuración de Atajo Rápido</h1>
+          </header>
+
+          <article class="card">
+            <h3>Método de activación</h3>
+            <label class="check"><input type="checkbox" id="sc-combo"><span>Combinación de botones del teléfono</span></label>
+            <label class="check"><input type="checkbox" id="sc-hold"><span>Mantener presionado</span></label>
+          </article>
+
+          <article class="card">
+            <h3>Acciones automáticas</h3>
+            <div class="opt"><div><span>Grabar audio en segundo plano</span><small class="tiny muted" id="st-audio">Desactivado</small></div>
+              <label class="switch"><input type="checkbox" id="sc-audio" data-state="st-audio"><span></span></label></div>
+            <div class="opt"><div><span>Capturar metadatos (Hora y GPS)</span><small class="tiny muted" id="st-meta">Desactivado</small></div>
+              <label class="switch"><input type="checkbox" id="sc-meta" data-state="st-meta"><span></span></label></div>
+            <div class="opt"><div><span>Pedir ayuda a contacto frecuente</span><small class="tiny muted" id="st-help">Desactivado</small></div>
+              <label class="switch"><input type="checkbox" id="sc-help" data-state="st-help"><span></span></label></div>
+          </article>
+
+          <p class="tiny muted" id="sc-hint">Mantén presionado el botón flotante para guardar tu ubicación y grabar audio sin abrir esta pantalla.</p>
+          <p class="tiny muted">Al guardar se crea un registro privado en tu historial. Nada se envía a nadie sin tu autorización. La primera vez, tu teléfono te pedirá permiso para usar el micrófono y la ubicación.</p>
+          <button id="sc-save" class="btn btn--primary btn--block" type="button">Guardar configuración</button>
+        </div>
+      </section>
+
+      <section class="view" data-view="consulta" hidden>
+        <div class="pad">
+          <header class="appbar">
+            <button class="icon-btn" data-back-home aria-label="Volver al inicio"><svg><use href="#i-back"/></svg></button>
+            <div><small class="eyebrow">CONSULTA PREVENTIVA</small><h1 id="cp-code">ABC-123</h1></div>
+          </header>
+          <p class="muted small">Información comunitaria del vehículo.</p>
+          <article class="card" id="cp-alert"></article>
+          <article class="card" id="cp-types"></article>
+          <p class="tiny muted">Resultado de ejemplo · Sin datos de víctimas</p>
+          <button id="cp-save-plate" class="btn btn--outline btn--block" type="button">Anotar esta placa en mi trayecto</button>
+          <button id="cp-home" class="btn btn--primary btn--block" type="button">Volver al inicio</button>
+        </div>
+      </section>
+
+      <section class="view view--map" data-view="mapa" hidden>
+        <div id="map-main"></div>
+        <div class="chips" role="group" aria-label="Capas del mapa">
+          <button class="chip" data-layer="noche" aria-pressed="false">Ver noche</button>
+          <button class="chip" data-layer="comercial" aria-pressed="false">Comercial</button>
+          <button class="chip is-on" data-layer="refugios" aria-pressed="true">Refugios</button>
+        </div>
+        <button id="btn-locate" class="locate" type="button" aria-label="Centrar en mi ubicación" title="Centrar en mi ubicación"><svg><use href="#i-locate"/></svg></button>
+        <div class="map-info card" id="map-info" hidden>
+          <button class="map-info__x" id="map-info-x" type="button" aria-label="Cerrar">✕</button>
+          <strong id="mi-title"></strong>
+          <p class="small" id="mi-text"></p>
+          <button class="btn btn--outline btn--sm" id="mi-action" type="button" hidden></button>
+        </div>
+        <div class="map-card card">
+          <small class="tiny muted">Zona resaltada: mayor concentración de reportes</small>
+          <div class="map-card__row">
+            <div><span class="eyebrow" id="mc-eyebrow">Refugio más cercano a 200m</span>
+              <strong id="mc-name">Farmacia Central</strong>
+              <small class="muted" id="route-meta">3 min a pie · <b class="ok">Abierta</b></small></div>
+            <span class="plus">+</span>
+          </div>
+          <button id="btn-go-now" class="btn btn--primary btn--block" type="button">Ir ahora</button>
+        </div>
+      </section>
+
+      <section class="view" data-view="historial" hidden>
+        <div class="pad">
+          <header class="appbar appbar--between">
+            <h1>Mis Registros</h1>
+            <button id="btn-filter" class="btn btn--ghost btn--sm" type="button">Filtrar</button>
+          </header>
+          <div class="filter-row" id="filter-row" hidden>
+            <button class="chip is-on" data-hf="todos">Todos</button>
+            <button class="chip" data-hf="privados">Privados</button>
+            <button class="chip" data-hf="publicados">Publicados</button>
+          </div>
+          <div class="notice">
+            <strong>Solo tú puedes ver estos registros</strong>
+            <span>No se envían como reportes sin tu autorización.</span>
+          </div>
+          <div id="hist-list"></div>
+          <p class="tiny muted">Los registros de septiembre son de ejemplo y no contienen datos personales.</p>
+        </div>
+      </section>
+
+      <section class="view" data-view="ajustes" hidden>
+        <div class="pad">
+          <header class="appbar"><h1>Configuración</h1></header>
+          <p class="muted small">Usuario</p>
+
+          <h4 class="section-label">FUNCIONES</h4>
+          <article class="card">
+            <div class="opt"><span>Activar botón de emergencia</span>
+              <label class="switch"><input type="checkbox" id="set-emergency"><span></span></label></div>
+            <div class="opt"><span>Recordatorios zonas peligrosas</span>
+              <label class="switch"><input type="checkbox" id="set-reminders"><span></span></label></div>
+            <div class="opt"><span>Tener contacto de emergencia</span>
+              <label class="switch"><input type="checkbox" id="set-contact"><span></span></label></div>
+            <div class="opt"><div><span>Modo camuflaje en cabecera</span><small class="tiny muted">Muestra «Movilidad Urbana» como título superior.</small></div>
+              <label class="switch"><input type="checkbox" id="set-camo"><span></span></label></div>
+          </article>
+          <h4 class="section-label">BOTÓN FLOTANTE</h4>
+          <article class="card">
+            <label class="field"><span>Tiempo de pulsación larga</span>
+              <select id="set-hold">
+                <option value="1500">1,5 s</option>
+                <option value="2000">2 s</option>
+                <option value="3000">3 s</option>
+              </select></label>
+            <p class="tiny muted">Arrastra el botón para dejarlo en el borde que prefieras. Si lo mantienes presionado, guarda tu ubicación y graba audio sin abrir la app.</p>
+            <button id="btn-reset-fab" class="btn btn--ghost btn--sm" type="button">Restablecer posición del botón flotante</button>
+          </article>
+
+          <h4 class="section-label">DISEÑO</h4>
+          <article class="card">
+            <label class="check"><input type="radio" name="theme" value="light"><span>Modo claro</span></label>
+            <label class="check"><input type="radio" name="theme" value="dark"><span>Modo oscuro - Recomendado</span></label>
+          </article>
+
+          <article class="card card--alert" id="contact-alert">
+            <strong>Contacto de emergencia no agregado:</strong>
+            <p class="small">Agrega a una persona de confianza para poder pedir ayuda rápidamente.</p>
+            <button id="btn-add-contact" class="btn btn--outline-danger btn--sm" type="button">Agregar contacto</button>
+          </article>
+          <article class="card" id="contact-saved" hidden>
+            <small class="eyebrow">CONTACTO DE EMERGENCIA</small>
+            <strong id="contact-name">—</strong>
+            <p class="muted small" id="contact-phone">—</p>
+            <div class="rec__actions">
+              <button id="btn-edit-contact" class="btn btn--outline btn--sm" type="button">Editar</button>
+              <button id="btn-del-contact" class="btn btn--ghost btn--sm" type="button">Eliminar</button>
+            </div>
+          </article>
+
+          <button id="set-save" class="btn btn--primary btn--block" type="button">Guardar configuración</button>
+        </div>
+      </section>
+
+      <section class="view" data-view="ruta" hidden>
+        <div class="pad pad--tight">
+          <header class="appbar">
+            <button class="icon-btn" data-back-home aria-label="Volver al inicio"><svg><use href="#i-back"/></svg></button>
+            <div><h1>Compartir mi ruta</h1><small class="muted">Tiempo real · Línea 24</small></div>
+          </header>
+          <div class="dest">
+            <div><small class="tiny muted">Destino</small><strong>Av. Central</strong></div>
+            <span class="eta" id="eta">8 min</span>
+          </div>
+        </div>
+        <div id="map-route"></div>
+        <div class="pad pad--tight">
+          <div class="live"><span class="dot"></span><div><strong>Seguimiento activo</strong><small class="muted" id="live-text">Ubicación actualizada hace 5 s</small></div></div>
+          <article class="card">
+            <h3>Contactos de confianza <small class="tag">De ejemplo</small></h3>
+            <ul class="contacts" id="contacts-list"></ul>
+          </article>
+          <button id="btn-share-link" class="btn btn--primary btn--block" type="button">Compartir enlace</button>
+          <button class="btn btn--ghost btn--block" data-fake-call type="button">Llamada simulada de escape</button>
+          <button id="btn-stop" class="btn btn--outline-danger btn--block" type="button">Finalizar seguimiento</button>
+          <p class="tiny muted">Al finalizar, el enlace deja de mostrar tu ubicación.</p>
+        </div>
+      </section>
+    </div>
+
+    <button class="fab" id="fab" type="button" aria-label="Atajo rápido de alerta discreta. Mantén presionado para guardar ubicación y audio.">
+      <svg class="fab__ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/></svg>
+      <svg><use href="#i-diamonds"/></svg>
+    </button>
+
+    <nav class="nav" aria-label="Principal">
+      <button class="nav__item" data-go="inicio"><svg><use href="#i-home"/></svg><span>Inicio</span></button>
+      <button class="nav__item" data-go="mapa"><svg><use href="#i-map"/></svg><span>Mapa</span></button>
+      <button class="nav__item" data-go="historial"><svg><use href="#i-hist"/></svg><span>Historial</span></button>
+      <button class="nav__item" data-go="ajustes"><svg><use href="#i-gear"/></svg><span>Ajustes</span></button>
+    </nav>
+
+    <div class="modal" id="modal-publish" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pub-title">
+        <div class="sheet__grip"></div>
+        <h2 id="pub-title">Publicar alerta en el mapa comunitario</h2>
+        <p class="muted small" id="pub-ref">Registro: —. Solo se publicará cuando lo autorices.</p>
+        <form id="pub-form" novalidate>
+          <label class="field"><span>Tipo de incidente <em class="req">Obligatorio *</em></span>
+            <select id="pub-type"></select></label>
+          <div class="opt">
+            <div><span>Publicar anónimamente (Ocultar mi identidad)</span><small class="tiny muted">Activado por defecto</small></div>
+            <label class="switch"><input type="checkbox" id="pub-anon" checked><span></span></label>
+          </div>
+          <p class="tiny muted" id="pub-note">Sin nombre ni datos personales. Tu historial privado se conserva.</p>
+          <small class="field__error" id="pub-error"></small>
+          <button class="btn btn--primary btn--block" type="submit">Publicar reporte</button>
+          <button class="btn btn--ghost btn--block" type="button" data-close>Cancelar</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-detail" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="det-title">
+        <div class="sheet__grip"></div>
+        <h2 id="det-title">Detalle del registro</h2>
+        <p class="muted small">Solo tú puedes ver esta información. Revísala antes de publicar o compartir.</p>
+        <dl class="dl" id="det-list"></dl>
+        <div id="det-audio"></div>
+        <button id="det-publish" class="btn btn--primary btn--block" type="button">Publicar anónimamente</button>
+        <button id="det-share" class="btn btn--outline btn--block" type="button">Generar código para una institución</button>
+        <button class="btn btn--ghost btn--block" type="button" data-close>Cerrar</button>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-contact" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ct-title">
+        <div class="sheet__grip"></div>
+        <h2 id="ct-title">Contacto de emergencia</h2>
+        <p class="muted small">Elige a una persona de confianza que pueda ayudarte.</p>
+        <form id="contact-form" novalidate>
+          <label class="field"><span>Nombre</span><input id="ct-name" type="text" maxlength="40" placeholder="Ej. Mamá" autocomplete="off"></label>
+          <label class="field"><span>Teléfono</span><input id="ct-phone" type="tel" maxlength="16" placeholder="Ej. 999 888 777" autocomplete="off"></label>
+          <small class="field__error" id="ct-error"></small>
+          <button class="btn btn--primary btn--block" type="submit">Guardar contacto</button>
+          <button class="btn btn--ghost btn--block" type="button" data-close>Cancelar</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-confirm" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cfm-title">
+        <div class="sheet__grip"></div>
+        <h2 id="cfm-title">Confirmar acción</h2>
+        <p class="muted small" id="cfm-text"></p>
+        <div class="confirm-actions">
+          <button id="cfm-ok" class="btn btn--primary btn--block" type="button">Confirmar</button>
+          <button id="cfm-cancel" class="btn btn--ghost btn--block" type="button">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="call" id="call-screen" hidden role="dialog" aria-modal="true" aria-label="Llamada entrante">
+      <div class="call__top">
+        <small id="call-state">Llamada entrante…</small>
+        <h2 id="call-name">Mamá</h2>
+        <p id="call-sub">móvil</p>
+      </div>
+      <div class="call__avatar" id="call-avatar" aria-hidden="true">M</div>
+      <div class="call__actions" id="call-incoming">
+        <button class="call__btn call__btn--decline" id="call-decline" type="button"><span><svg><use href="#i-phone"/></svg></span>Rechazar</button>
+        <button class="call__btn call__btn--accept" id="call-accept" type="button"><span><svg><use href="#i-phone"/></svg></span>Contestar</button>
+      </div>
+      <div class="call__actions" id="call-active" hidden>
+        <button class="call__btn call__btn--decline" id="call-hang" type="button"><span><svg><use href="#i-phone"/></svg></span>Colgar</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/mobile-app.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+</script>
+</body>
+</html>
