@@ -80,32 +80,6 @@ acompana/
 
 ---
 
-## Ejecución y Despliegue
-
-### Opción A: Visualización directa en navegador (GitHub Pages)
-El portal web es 100 % estático y no requiere compilación ni instalación de dependencias:
-1. Habilitar **GitHub Pages** en `Settings → Pages` apuntando a la rama `main` (`/` root).
-2. Acceder a la URL generada por GitHub Pages (`https://<usuario>.github.io/<repositorio>/`), la cual redirige automáticamente a `./web-institucional/index.html`.
-
-### Opción B: Ejecución local
-Para probar tanto el portal institucional como la aplicación móvil PWA (incluyendo el Service Worker y la sincronización compartida de demostración mediante `localStorage` bajo el mismo origen):
-
-1. Clonar el repositorio:
-   ```bash
-   git clone https://github.com/<usuario>/<repositorio>.git
-   cd <repositorio>
-   ```
-2. Iniciar un servidor HTTP local desde la raíz del proyecto (por ejemplo, con **Live Server** en VS Code, Python o Node):
-   ```bash
-   # Con Python 3
-   python -m http.server 5500
-   ```
-3. Abrir en el navegador:
-   * **Portal Web Institucional:** `http://localhost:5500/web-institucional/`
-   * **Aplicación Móvil PWA:** `http://localhost:5500/app-movil/`
-
----
-
 ## Privacidad y Consideraciones Éticas
 
 * **Datos de demostración:** Todos los registros, coordenadas, placas e indicadores incluidos por defecto son ilustrativos y no contienen información real de víctimas ni denunciantes.
